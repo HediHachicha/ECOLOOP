@@ -4,5 +4,8 @@ module com.ecoloop.ecoloop {
 
 
     opens com.ecoloop.ecoloop to javafx.fxml;
+    opens com.ecoloop.ecoloop.controller to javafx.fxml;
+
     exports com.ecoloop.ecoloop;
+    exports com.ecoloop.ecoloop.controller;
 }
