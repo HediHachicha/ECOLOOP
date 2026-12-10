@@ -8,7 +8,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class Main extends Application {
-    Stage primaryStage;
+    private static Stage primaryStage;
     @Override
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
@@ -17,7 +17,7 @@ public class Main extends Application {
         changerVue("view/admin_dashboard.fxml");
         primaryStage.show();
     }
-    public void changerVue(String fxml) throws IOException {
+    public static void changerVue(String fxml) throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxml));
         Scene scene = new Scene(loader.load(), 1000,1000);
         primaryStage.setScene(scene);
