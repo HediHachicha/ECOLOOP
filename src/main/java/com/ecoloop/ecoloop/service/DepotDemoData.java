@@ -3,6 +3,7 @@ package com.ecoloop.ecoloop.service;
 import com.ecoloop.ecoloop.model.PointCollecte;
 import com.ecoloop.ecoloop.model.TypeDechet;
 
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -39,8 +40,8 @@ public final class DepotDemoData {
         PointCollecte ferme = new PointCollecte(4, "Point Sfax (en travaux)", "Centre-ville", "Sfax", false);
         ferme.ajouterTypeAccepte(plastique);
 
-        List<TypeDechet> listeTypes = new java.util.ArrayList<>(java.util.Arrays.asList(plastique, papier, verre, metal));
-        List<PointCollecte> listePoints = new java.util.ArrayList<>(java.util.Arrays.asList(lac, ariana, carthage, ferme));
+        ArrayList<TypeDechet> listeTypes = new ArrayList<>(java.util.Arrays.asList(plastique, papier, verre, metal));
+        ArrayList<PointCollecte> listePoints = new ArrayList<>(java.util.Arrays.asList(lac, ariana, carthage, ferme));
         return new DepotService(listePoints, listeTypes);
     }
 }
