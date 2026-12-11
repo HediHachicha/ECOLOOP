@@ -10,8 +10,7 @@ public class AuthService {
     private static Utilisateur utilisateurConnecte = null;
     private static int prochainId = 1;
 
-    public AuthService() {
-    }
+    public AuthService() {}
 
     public Utilisateur connecter(String email, String motDePasse) {
         // TODO Jour 2 : vérifier email, mot de passe et statut actif
