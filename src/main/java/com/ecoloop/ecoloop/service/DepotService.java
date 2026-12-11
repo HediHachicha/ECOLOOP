@@ -19,23 +19,30 @@ import java.util.List;
  */
 public class DepotService {
 
-    private final List<PointCollecte> pointsCollecte;
-    private final List<TypeDechet> typesDechet;
-    private final List<Depot> depots = new ArrayList<>();
+    private final ArrayList<PointCollecte> pointsCollecte;
+    private final ArrayList<TypeDechet> typesDechet;
+    private final ArrayList<Depot> depots = new ArrayList<>();
     private int prochainIdDepot = 1;
 
     public DepotService() {
         this(new ArrayList<>(), new ArrayList<>());
     }
 
-    public DepotService(List<PointCollecte> pointsCollecte, List<TypeDechet> typesDechet) {
+    public DepotService(ArrayList<PointCollecte> pointsCollecte, ArrayList<TypeDechet> typesDechet) {
         this.pointsCollecte = pointsCollecte;
         this.typesDechet = typesDechet;
     }
 
-     
-    public synchronized Depot enregistrerDepot(Citoyen citoyen, AgentMunicipal agent,
-                                               PointCollecte point, List<LigneDepot> lignes) {
+    // ------------------------------------------------------------------
+    //  Enregistrement et traitement d'un dépôt
+    // ------------------------------------------------------------------
+
+    /**
+     * Crée le dépôt, ajoute ses lignes, puis le traite (contrôle + crédit des EP).
+     * @return le dépôt, avec son statut final (VALIDE ou REFUSE)
+     */
+    public Depot enregistrerDepot(Citoyen citoyen, AgentMunicipal agent,
+                                               PointCollecte point, ArrayList<LigneDepot> lignes) {
         Depot depot = new Depot(prochainIdDepot++, citoyen, agent, point);
         if (lignes != null) {
             for (LigneDepot l : lignes) {
@@ -52,7 +59,7 @@ public class DepotService {
      * @return true si le dépôt vient d'être validé et crédité ; false s'il est refusé
      *         ou s'il avait déjà été traité (anti-doublon).
      */
-    public synchronized boolean traiterDepot(Depot depot) {
+    public boolean traiterDepot(Depot depot) {
         if (depot == null) {
             throw new IllegalArgumentException("Dépôt null.");
         }
@@ -71,8 +78,9 @@ public class DepotService {
         }
 
         int total = depot.calculerTotalEP();
-  
-     // TODO : créditer le portefeuille quand PortefeuilleEP existera
+        // TODO (dès que Mariem Amri aura poussé PortefeuilleEP et qu'il sera ajouté dans Citoyen) :
+        // depot.getCitoyen().getPortefeuille().crediter(total,
+        //         "Dépôt n°" + depot.getId() + " – " + depot.getPointCollecte().getNom());
         depot.setDejaCredite(true);
         depot.setStatut(Depot.STATUT_VALIDE);
 
@@ -85,10 +93,10 @@ public class DepotService {
     //  Consultation
     // ------------------------------------------------------------------
 
-    public List<PointCollecte> getPointsCollecte() { return new ArrayList<>(pointsCollecte); }
+    public ArrayList<PointCollecte> getPointsCollecte() { return new ArrayList<>(pointsCollecte); }
 
-    public List<PointCollecte> getPointsActifs() {
-        List<PointCollecte> res = new ArrayList<>();
+    public ArrayList<PointCollecte> getPointsActifs() {
+        ArrayList<PointCollecte> res = new ArrayList<>();
         for (PointCollecte p : pointsCollecte) {
             if (p.isActif()) {
                 res.add(p);
@@ -98,8 +106,8 @@ public class DepotService {
     }
 
     /** Recherche par ville (insensible à la casse). Texte vide = tous les points. */
-    public List<PointCollecte> rechercherPointsParVille(String ville) {
-        List<PointCollecte> res = new ArrayList<>();
+    public ArrayList<PointCollecte> rechercherPointsParVille(String ville) {
+        ArrayList<PointCollecte> res = new ArrayList<>();
         String v = (ville == null) ? "" : ville.trim().toLowerCase();
         for (PointCollecte p : pointsCollecte) {
             if (v.isEmpty() || p.getVille().toLowerCase().contains(v)) {
@@ -109,12 +117,12 @@ public class DepotService {
         return res;
     }
 
-    public List<TypeDechet> getTypesDechet() { return new ArrayList<>(typesDechet); }
+    public ArrayList<TypeDechet> getTypesDechet() { return new ArrayList<>(typesDechet); }
 
-    public List<Depot> getTousLesDepots() { return new ArrayList<>(depots); }
+    public ArrayList<Depot> getTousLesDepots() { return new ArrayList<>(depots); }
 
-    public List<Depot> getDepotsDuCitoyen(Citoyen citoyen) {
-        List<Depot> res = new ArrayList<>();
+    public ArrayList<Depot> getDepotsDuCitoyen(Citoyen citoyen) {
+        ArrayList<Depot> res = new ArrayList<>();
         for (Depot d : depots) {
             if (d.getCitoyen() == citoyen) {
                 res.add(d);
@@ -123,13 +131,130 @@ public class DepotService {
         return res;
     }
 
-    public List<Depot> getDepotsDeAgent(AgentMunicipal agent) {
-        List<Depot> res = new ArrayList<>();
+    public ArrayList<Depot> getDepotsDeAgent(AgentMunicipal agent) {
+        ArrayList<Depot> res = new ArrayList<>();
         for (Depot d : depots) {
             if (d.getAgent() == agent) {
                 res.add(d);
             }
         }
         return res;
+    }
+
+    // ------------------------------------------------------------------
+    //  Gestion des types de déchets et des points de collecte (pour l'admin)
+    // ------------------------------------------------------------------
+
+    public TypeDechet ajouterTypeDechet(String nom, double tauxEpParKg) {
+        if (nom == null || nom.isBlank() || tauxEpParKg <= 0) {
+            return null;
+        }
+        int id = 1;
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() >= id) {
+                id = t.getId() + 1;
+            }
+        }
+        TypeDechet type = new TypeDechet(id, nom.trim(), tauxEpParKg);
+        typesDechet.add(type);
+        return type;
+    }
+
+    public boolean modifierTypeDechet(int id, String nom, double tauxEpParKg) {
+        if (nom == null || nom.isBlank() || tauxEpParKg <= 0) {
+            return false;
+        }
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() == id) {
+                t.setNom(nom.trim());
+                t.setTauxEpParKg(tauxEpParKg);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean supprimerTypeDechet(int id) {
+        return typesDechet.removeIf(t -> t.getId() == id);
+    }
+
+    public PointCollecte ajouterPointCollecte(String nom, String adresse, String ville, boolean actif) {
+        if (nom == null || nom.isBlank() || ville == null || ville.isBlank()) {
+            return null;
+        }
+        int id = 1;
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() >= id) {
+                id = p.getId() + 1;
+            }
+        }
+        PointCollecte point = new PointCollecte(id, nom.trim(), adresse, ville.trim(), actif);
+        pointsCollecte.add(point);
+        return point;
+    }
+
+    public boolean modifierPointCollecte(int id, String nom, String adresse, String ville, boolean actif) {
+        if (nom == null || nom.isBlank() || ville == null || ville.isBlank()) {
+            return false;
+        }
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() == id) {
+                p.setNom(nom.trim());
+                p.setAdresse(adresse);
+                p.setVille(ville.trim());
+                p.setActif(actif);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean supprimerPointCollecte(int id) {
+        return pointsCollecte.removeIf(p -> p.getId() == id);
+    }
+
+    /** Indique qu'un point de collecte accepte un type de déchet. */
+    public boolean ajouterTypeAuPoint(int idPoint, int idType) {
+        PointCollecte point = null;
+        TypeDechet type = null;
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() == idPoint) {
+                point = p;
+            }
+        }
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() == idType) {
+                type = t;
+            }
+        }
+        if (point == null || type == null) {
+            return false;
+        }
+        point.ajouterTypeAccepte(type);
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    //  Statistiques (pour le tableau de bord admin)
+    // ------------------------------------------------------------------
+
+    public int getNombreDepotsValides() {
+        int nombre = 0;
+        for (Depot d : depots) {
+            if (Depot.STATUT_VALIDE.equals(d.getStatut())) {
+                nombre++;
+            }
+        }
+        return nombre;
+    }
+
+    public int getTotalEPDistribues() {
+        int total = 0;
+        for (Depot d : depots) {
+            if (Depot.STATUT_VALIDE.equals(d.getStatut())) {
+                total += d.getTotalEP();
+            }
+        }
+        return total;
     }
 }
