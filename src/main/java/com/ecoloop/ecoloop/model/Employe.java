@@ -4,9 +4,9 @@ import java.time.LocalDate;
 
 public abstract class Employe extends Utilisateur {
 
-    private String matricule;
-    private String departement;
-    private LocalDate dateEmbauche;
+    protected String matricule;
+    protected String departement;
+    protected LocalDate dateEmbauche;
 
     public Employe() {
         super();
