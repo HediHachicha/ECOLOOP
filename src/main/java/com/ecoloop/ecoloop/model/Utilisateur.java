@@ -55,7 +55,11 @@ public abstract class Utilisateur implements Notifiable {
     }
 
     public void setActif(boolean actif) {
-        this.statut = actif ? STATUT_ACTIF : STATUT_DESACTIVE;
+        if (actif) {
+            this.statut = STATUT_ACTIF;
+        } else {
+            this.statut = STATUT_DESACTIVE;
+        }
     }
 
     public String getNomComplet() {
