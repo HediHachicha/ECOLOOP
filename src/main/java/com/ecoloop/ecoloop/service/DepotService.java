@@ -33,14 +33,7 @@ public class DepotService {
         this.typesDechet = typesDechet;
     }
 
-    // ------------------------------------------------------------------
-    //  Enregistrement et traitement d'un dépôt
-    // ------------------------------------------------------------------
-
-    /**
-     * Crée le dépôt, ajoute ses lignes, puis le traite (contrôle + crédit des EP).
-     * @return le dépôt, avec son statut final (VALIDE ou REFUSE)
-     */
+     
     public synchronized Depot enregistrerDepot(Citoyen citoyen, AgentMunicipal agent,
                                                PointCollecte point, List<LigneDepot> lignes) {
         Depot depot = new Depot(prochainIdDepot++, citoyen, agent, point);
@@ -71,20 +64,19 @@ public class DepotService {
         if (!depot.verifierConformite()) {
             depot.setStatut(Depot.STATUT_REFUSE);
             if (depot.getCitoyen() != null) {
-                depot.getCitoyen().envoyerNotification(
+                depot.getCitoyen().notifier(
                         "Votre dépôt n°" + depot.getId() + " a été refusé : " + depot.getMotifRefus());
             }
             return false;
         }
 
         int total = depot.calculerTotalEP();
-        // Si le crédit échoue (exception), le dépôt reste EN_ATTENTE et dejaCredite reste false.
-        depot.getCitoyen().getPortefeuille().crediter(total,
-                "Dépôt n°" + depot.getId() + " – " + depot.getPointCollecte().getNom());
+  
+     // TODO : créditer le portefeuille quand PortefeuilleEP existera
         depot.setDejaCredite(true);
         depot.setStatut(Depot.STATUT_VALIDE);
 
-        depot.getCitoyen().envoyerNotification(
+        depot.getCitoyen().notifier(
                 "Votre dépôt n°" + depot.getId() + " est validé : +" + total + " Eco Points !");
         return true;
     }
