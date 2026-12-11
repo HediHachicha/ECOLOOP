@@ -1,7 +1,6 @@
 package com.ecoloop.ecoloop.service;
 
-import com.ecoloop.ecoloop.model.AgentMunicipal;
-import com.ecoloop.ecoloop.model.Utilisateur;
+import com.ecoloop.ecoloop.model.*;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -10,9 +9,39 @@ public class AdminService {
 
     private final AuthService authService;
 
+    private static final ArrayList<TypeDechet> typesDechet = new ArrayList<>();
+    private static final ArrayList<PointCollecte> pointsCollecte = new ArrayList<>();
+    private static final DepotService depotServicePartage;
+
+    private static int prochainIdType = 1;
+    private static int prochainIdPoint = 1;
+
+    static {
+        // Chargement des données initiales de démo dans les ArrayList partagées
+        DepotService demo = DepotDemoData.creerService();
+        typesDechet.addAll(demo.getTypesDechet());
+        pointsCollecte.addAll(demo.getPointsCollecte());
+
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() >= prochainIdType) {
+                prochainIdType = t.getId() + 1;
+            }
+        }
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() >= prochainIdPoint) {
+                prochainIdPoint = p.getId() + 1;
+            }
+        }
+
+        // DepotService partage directement les mêmes ArrayList que AdminService
+        depotServicePartage = new DepotService(pointsCollecte, typesDechet);
+    }
+
     public AdminService() {
         this.authService = new AuthService();
     }
+    // Permet à Main et DepotController d'utiliser exactement le même DepotService partagé.
+    public static DepotService getDepotServicePartage() {return depotServicePartage;}
 
     // ==================== GESTION DES UTILISATEURS ==================== //
 
@@ -61,6 +90,87 @@ public class AdminService {
         return authService.getUtilisateurs().removeIf(u -> u.getId() == idUtilisateur);
     }
 
+    // ==================== CATÉGORIES DE DÉCHETS & BARÈMES EP ==================== //
+
+    public ArrayList<TypeDechet> getTousLesTypesDechet() {
+        return typesDechet;
+    }
+
+    public TypeDechet ajouterTypeDechet(String nom, double tauxEpParKg) {
+        if (nom == null || tauxEpParKg <= 0) {
+            return null;
+        }
+        String nomNettoye = nom;
+        for (TypeDechet t : typesDechet) {
+            if (t.getNom().equalsIgnoreCase(nomNettoye)) {
+                return null; // Évite les doublons de catégorie
+            }
+        }
+        TypeDechet nouveau = new TypeDechet(prochainIdType++, nomNettoye, tauxEpParKg);
+        typesDechet.add(nouveau);
+        return nouveau;
+    }
+
+    public boolean modifierBaremeEP(TypeDechet typeDechet, double nouveauTaux) {
+        if (typeDechet == null || nouveauTaux <= 0) {
+            return false;
+        }
+        typeDechet.setTauxEpParKg(nouveauTaux);
+        return true;
+    }
+
+    public boolean supprimerTypeDechet(int idType) {
+        return typesDechet.removeIf(t -> t.getId() == idType);
+    }
+
+    // ==================== POINTS DE COLLECTE ==================== //
+
+    public ArrayList<PointCollecte> getTousLesPointsCollecte() {
+        return pointsCollecte;
+    }
+
+    public PointCollecte ajouterPointCollecte(String nom, String adresse, String ville) {
+        if (nom == null || adresse == null || ville == null) {
+            return null;
+        }
+        PointCollecte point = new PointCollecte(
+                prochainIdPoint++, nom, adresse, ville, true);
+        // Par défaut, un nouveau point accepte tous les types existants (modifiable ensuite)
+        for (TypeDechet t : typesDechet) {
+            point.ajouterTypeAccepte(t);
+        }
+        pointsCollecte.add(point);
+        return point;
+    }
+
+    public boolean modifierPointCollecte(PointCollecte point, String nom, String adresse, String ville) {
+        if (point == null || nom == null || adresse == null || ville == null) {
+            return false;
+        }
+        point.setNom(nom);
+        point.setAdresse(adresse);
+        point.setVille(ville);
+        return true;
+    }
+
+    public void activerDesactiverPointCollecte(PointCollecte point) {
+        if (point != null) {
+            point.setActif(!point.isActif());
+        }
+    }
+
+    public boolean associerTypeAuPoint(PointCollecte point, TypeDechet type) {
+        if (point == null || type == null) {
+            return false;
+        }
+        point.ajouterTypeAccepte(type);
+        return true;
+    }
+
+    public boolean supprimerPointCollecte(int idPoint) {
+        return pointsCollecte.removeIf(p -> p.getId() == idPoint);
+    }
+
     // ==================== STATISTIQUES GLOBALES ==================== //
 
     public int getNombreTotalUtilisateurs() {
@@ -86,19 +196,44 @@ public class AdminService {
         return getNombreUtilisateursParRole(Utilisateur.ROLE_AGENT);
     }
 
-    // À compléter dès que Edam (Signalement) et Nouhene (Depot) auront poussé leurs modèles :
+    public int getNombreTypesDechet() {
+        return typesDechet.size();
+    }
+
+    public int getNombrePointsCollecteActifs() {
+        int compteur = 0;
+        for (PointCollecte p : pointsCollecte) {
+            if (p.isActif()) {
+                compteur++;
+            }
+        }
+        return compteur;
+    }
+
+    public int getNombreDepotsValides() {
+        int compteur = 0;
+        for (Depot d : depotServicePartage.getTousLesDepots()) {
+            if (Depot.STATUT_VALIDE.equals(d.getStatut())) {
+                compteur++;
+            }
+        }
+        return compteur;
+    }
+
+    public int getTotalEPDistribues() {
+        int total = 0;
+        for (Depot d : depotServicePartage.getTousLesDepots()) {
+            if (Depot.STATUT_VALIDE.equals(d.getStatut())) {
+                total += d.getTotalEP();
+            }
+        }
+        return total;
+    }
+
+    // En attente des classes Signalement / SignalementService (Edam)
     public int getNombreSignalementsResolus() {
         return 0;
     }
 
-    public int getNombreDepotsValides() {
-        return 0;
-    }
-
-    public int getTotalEPDistribues() {
-        return 0;
-    }
-
-    // TODO (en attente de Nouhene) : ajouter/modifier/supprimer TypeDechet et PointCollecte
     // TODO (en attente de Mariem Amri) : ajouter/mettreAJourStock/supprimer Recompense
 }
