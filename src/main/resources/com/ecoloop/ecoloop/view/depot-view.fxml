@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecoloop.ecoloop.controller.DepotController" prefWidth="900.0" prefHeight="620.0">
+   <top>
+      <VBox spacing="4.0">
+         <padding>
+            <Insets bottom="8.0" left="16.0" right="16.0" top="12.0" />
+         </padding>
+         <children>
+            <Label text="Espace Agent municipal — Dépôts" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Label text="Enregistrez les déchets recyclables apportés par un citoyen et consultez les points de collecte." />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <!-- ========== Onglet 1 : Nouveau dépôt ========== -->
+            <Tab text="Nouveau dépôt">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="E-mail du citoyen :" />
+                              <TextField fx:id="tfEmailCitoyen" promptText="citoyen@mail.tn" prefWidth="260.0" />
+                              <Label text="Point de collecte :" />
+                              <ComboBox fx:id="cbPoint" prefWidth="260.0" promptText="Choisir un point" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="Type de déchet :" />
+                              <ComboBox fx:id="cbType" prefWidth="200.0" promptText="Choisir un type" />
+                              <Label text="Poids (kg) :" />
+                              <TextField fx:id="tfPoids" promptText="ex. 2.5" prefWidth="100.0" />
+                              <Button text="Ajouter la ligne" onAction="#onAjouterLigne" />
+                              <Button text="Supprimer la ligne" onAction="#onSupprimerLigne" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tvLignes" prefHeight="260.0">
+                           <columns>
+                              <TableColumn fx:id="colLigneType" text="Type de déchet" prefWidth="300.0" />
+                              <TableColumn fx:id="colLignePoids" text="Poids" prefWidth="200.0" />
+                              <TableColumn fx:id="colLigneEp" text="Eco Points" prefWidth="200.0" />
+                           </columns>
+                        </TableView>
+                        <Label fx:id="lblTotalEP" text="Total estimé : 0 EP" style="-fx-font-size: 15px; -fx-font-weight: bold;" />
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button text="Valider le dépôt" onAction="#onValiderDepot" defaultButton="true" />
+                              <Button text="Annuler" onAction="#onAnnuler" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="lblMessage" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- ========== Onglet 2 : Points de collecte ========== -->
+            <Tab text="Points de collecte">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="Filtrer par ville :" />
+                              <TextField fx:id="tfFiltreVille" promptText="ex. Tunis" prefWidth="200.0" />
+                              <Button text="Rechercher" onAction="#onActualiserPoints" />
+                           </children>
+                        </HBox>
+                        <TableView fx:id="tvPoints" prefHeight="420.0">
+                           <columns>
+                              <TableColumn fx:id="colPointNom" text="Nom" prefWidth="200.0" />
+                              <TableColumn fx:id="colPointAdresse" text="Adresse" prefWidth="180.0" />
+                              <TableColumn fx:id="colPointVille" text="Ville" prefWidth="110.0" />
+                              <TableColumn fx:id="colPointTypes" text="Types acceptés" prefWidth="230.0" />
+                              <TableColumn fx:id="colPointEtat" text="État" prefWidth="80.0" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- ========== Onglet 3 : Historique ========== -->
+            <Tab text="Historique des dépôts">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <Button text="Actualiser" onAction="#onActualiserHistorique" />
+                        <TableView fx:id="tvHistorique" prefHeight="440.0">
+                           <columns>
+                              <TableColumn fx:id="colHistDate" text="Date" prefWidth="130.0" />
+                              <TableColumn fx:id="colHistCitoyen" text="Citoyen" prefWidth="150.0" />
+                              <TableColumn fx:id="colHistPoint" text="Point" prefWidth="170.0" />
+                              <TableColumn fx:id="colHistTotal" text="Total" prefWidth="80.0" />
+                              <TableColumn fx:id="colHistStatut" text="Statut" prefWidth="100.0" />
+                              <TableColumn fx:id="colHistMotif" text="Motif de refus" prefWidth="220.0" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+</BorderPane>
