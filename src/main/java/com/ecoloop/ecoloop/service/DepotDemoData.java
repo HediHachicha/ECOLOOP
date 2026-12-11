@@ -1,12 +1,18 @@
 package com.ecoloop.ecoloop.service;
 
+import com.ecoloop.ecoloop.model.Administrateur;
+import com.ecoloop.ecoloop.model.AgentMunicipal;
+import com.ecoloop.ecoloop.model.Citoyen;
 import com.ecoloop.ecoloop.model.PointCollecte;
 import com.ecoloop.ecoloop.model.TypeDechet;
+import com.ecoloop.ecoloop.model.Utilisateur;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Jeu de données de démonstration (types de déchets + points de collecte).
+ * Jeu de données de démonstration (types de déchets + points de collecte + comptes de test).
  * Dans Main : DepotService depotService = DepotDemoData.creerService();
  * Si AdminService gère déjà ces listes, lui passer plutôt les mêmes listes (voir DepotService).
  */
@@ -39,8 +45,54 @@ public final class DepotDemoData {
         PointCollecte ferme = new PointCollecte(4, "Point Sfax (en travaux)", "Centre-ville", "Sfax", false);
         ferme.ajouterTypeAccepte(plastique);
 
-        List<TypeDechet> listeTypes = new java.util.ArrayList<>(java.util.Arrays.asList(plastique, papier, verre, metal));
-        List<PointCollecte> listePoints = new java.util.ArrayList<>(java.util.Arrays.asList(lac, ariana, carthage, ferme));
+        ArrayList<TypeDechet> listeTypes = new ArrayList<>(java.util.Arrays.asList(plastique, papier, verre, metal));
+        ArrayList<PointCollecte> listePoints = new ArrayList<>(java.util.Arrays.asList(lac, ariana, carthage, ferme));
         return new DepotService(listePoints, listeTypes);
     }
+
+    /** Crée 3 comptes de test (citoyen, agent, admin) dans AuthService. */
+    public static void creerComptesDeTest() {
+        AuthService auth = new AuthService();
+        if (!auth.emailExiste("citoyen@ecoloop.tn")) {
+            auth.ajouterUtilisateur(new Citoyen(0, "Ben Salah", "Amine", "citoyen@ecoloop.tn",
+                    "citoyen123", "20123456", "Rue de la Liberté", "Ariana"));
+        }
+        if (!auth.emailExiste("agent@ecoloop.tn")) {
+            auth.ajouterUtilisateur(new AgentMunicipal(0, "Trabelsi", "Sami", "agent@ecoloop.tn",
+                    "agent123", "22123456", "AG-001", "Propreté urbaine",
+                    LocalDate.of(2024, 9, 1), "Tunis"));
+        }
+        if (!auth.emailExiste("admin@ecoloop.tn")) {
+            auth.ajouterUtilisateur(new Administrateur(0, "Admin", "ECOLOOP", "admin@ecoloop.tn",
+                    "admin123", "71123456", "AD-001", "Direction",
+                    LocalDate.of(2024, 1, 1), "Administrateur système"));
+        }
+    }
+
+    /** Retrouve un citoyen à partir de son e-mail (utilisé par DepotController). */
+    public static Citoyen trouverCitoyenParEmail(String email) {
+        if (email == null) {
+            return null;
+        }
+        AuthService auth = new AuthService();
+        for (Utilisateur u : auth.getUtilisateurs()) {
+            if (u instanceof Citoyen && u.getEmail().equalsIgnoreCase(email.trim())) {
+                return (Citoyen) u;
+            }
+        }
+        return null;
+    }
+
+    /** Retrouve l'agent municipal de test. */
+    public static AgentMunicipal trouverAgentDeTest() {
+        AuthService auth = new AuthService();
+        for (Utilisateur u : auth.getUtilisateurs()) {
+            if (u instanceof AgentMunicipal) {
+                return (AgentMunicipal) u;
+            }
+        }
+        return null;
+    }
+
+    // TODO : ajouter les récompenses de démo quand Mariem Amri aura fusionné la classe Recompense
 }
