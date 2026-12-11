@@ -11,7 +11,7 @@ public class PointCollecte {
     private String adresse;
     private String ville;
     private boolean actif;
-    private final List<TypeDechet> typesAcceptes = new ArrayList<>();
+    private final ArrayList<TypeDechet> typesAcceptes = new ArrayList<>();
 
     public PointCollecte(int id, String nom, String adresse, String ville, boolean actif) {
         this.id = id;
