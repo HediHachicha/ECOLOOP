@@ -30,7 +30,7 @@ public class Depot implements Verifiable {
     private Citoyen citoyen;
     private AgentMunicipal agent;
     private PointCollecte pointCollecte;
-    private final List<LigneDepot> lignes = new ArrayList<>();
+    private final ArrayList<LigneDepot> lignes = new ArrayList<>();
 
     public Depot(int id, Citoyen citoyen, AgentMunicipal agent, PointCollecte pointCollecte) {
         this.id = id;
@@ -121,5 +121,5 @@ public class Depot implements Verifiable {
     public Citoyen getCitoyen() { return citoyen; }
     public AgentMunicipal getAgent() { return agent; }
     public PointCollecte getPointCollecte() { return pointCollecte; }
-    public List<LigneDepot> getLignes() { return new ArrayList<>(lignes); }
+    public ArrayList<LigneDepot> getLignes() { return new ArrayList<>(lignes); }
 }
