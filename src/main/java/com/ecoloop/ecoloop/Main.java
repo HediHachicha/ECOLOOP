@@ -14,7 +14,7 @@ public class Main extends Application {
         primaryStage = stage;
         primaryStage.setTitle("ECOLOOP - Gestion intelligente de déchets");
         // Temporaire, à remplacer par "view/login.fxml" lors de sa implementation
-        changerVue("view/adminDashboard.fxml");
+        changerVue("view/connexion-view.fxml");
         primaryStage.show();
     }
     public static void changerVue(String fxml) throws IOException {
