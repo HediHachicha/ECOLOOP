@@ -22,17 +22,14 @@
                 <VBox spacing="10">
                     <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
                     <Label text="Ajouter un Agent Municipal" style="-fx-font-weight: bold;"/>
-                    <HBox spacing="8">
+                    <HBox spacing="10">
                         <TextField fx:id="txtNomAgent" promptText="Nom"/>
                         <TextField fx:id="txtPrenomAgent" promptText="Prénom"/>
                         <TextField fx:id="txtEmailAgent" promptText="Email"/>
                         <PasswordField fx:id="txtMdpAgent" promptText="Mot de passe"/>
-                    </HBox>
-                    <HBox spacing="8">
-                        <TextField fx:id="txtTelephoneAgent" promptText="Téléphone"/>
                         <TextField fx:id="txtMatriculeAgent" promptText="Matricule"/>
-                        <TextField fx:id="txtDepartementAgent" promptText="Département"/>
-                        <TextField fx:id="txtZoneAgent" promptText="Zone d'affectation"/>
+                        <TextField fx:id="txtZoneAgent" promptText="Zone"/>
+                        <TextField fx:id="txtVehiculeAgent" promptText="Véhicule"/>
                         <Button text="Ajouter" onAction="#handleAjouterAgent"/>
                     </HBox>
                     <TableView fx:id="tableUtilisateurs" VBox.vgrow="ALWAYS"/>

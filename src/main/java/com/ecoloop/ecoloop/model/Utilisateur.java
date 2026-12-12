@@ -15,15 +15,15 @@ public abstract class Utilisateur implements Notifiable {
     public static final String STATUT_ACTIF = "ACTIF";
     public static final String STATUT_DESACTIVE = "DESACTIVE";
 
-    protected int id;
-    protected String nom;
-    protected String prenom;
-    protected String email;
-    protected String motDePasse;
-    protected String telephone;
-    protected String role;
-    protected String statut;
-    protected ArrayList<String> notifications;
+    private int id;
+    private String nom;
+    private String prenom;
+    private String email;
+    private String motDePasse;
+    private String telephone;
+    private String role;
+    private String statut;
+    private ArrayList<String> notifications;
 
     public Utilisateur() {
         this.statut = STATUT_ACTIF;
@@ -55,11 +55,7 @@ public abstract class Utilisateur implements Notifiable {
     }
 
     public void setActif(boolean actif) {
-        if (actif) {
-            this.statut = STATUT_ACTIF;
-        } else {
-            this.statut = STATUT_DESACTIVE;
-        }
+        this.statut = actif ? STATUT_ACTIF : STATUT_DESACTIVE;
     }
 
     public String getNomComplet() {

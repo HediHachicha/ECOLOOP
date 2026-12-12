@@ -8,7 +8,4 @@ module com.ecoloop.ecoloop {
 
     exports com.ecoloop.ecoloop;
     exports com.ecoloop.ecoloop.controller;
-
-    exports com.ecoloop.ecoloop.model;
-    exports com.ecoloop.ecoloop.service;
 }

@@ -140,4 +140,121 @@ public class DepotService {
         }
         return res;
     }
+
+    // ------------------------------------------------------------------
+    //  Gestion des types de déchets et des points de collecte (pour l'admin)
+    // ------------------------------------------------------------------
+
+    public TypeDechet ajouterTypeDechet(String nom, double tauxEpParKg) {
+        if (nom == null || nom.isBlank() || tauxEpParKg <= 0) {
+            return null;
+        }
+        int id = 1;
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() >= id) {
+                id = t.getId() + 1;
+            }
+        }
+        TypeDechet type = new TypeDechet(id, nom.trim(), tauxEpParKg);
+        typesDechet.add(type);
+        return type;
+    }
+
+    public boolean modifierTypeDechet(int id, String nom, double tauxEpParKg) {
+        if (nom == null || nom.isBlank() || tauxEpParKg <= 0) {
+            return false;
+        }
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() == id) {
+                t.setNom(nom.trim());
+                t.setTauxEpParKg(tauxEpParKg);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean supprimerTypeDechet(int id) {
+        return typesDechet.removeIf(t -> t.getId() == id);
+    }
+
+    public PointCollecte ajouterPointCollecte(String nom, String adresse, String ville, boolean actif) {
+        if (nom == null || nom.isBlank() || ville == null || ville.isBlank()) {
+            return null;
+        }
+        int id = 1;
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() >= id) {
+                id = p.getId() + 1;
+            }
+        }
+        PointCollecte point = new PointCollecte(id, nom.trim(), adresse, ville.trim(), actif);
+        pointsCollecte.add(point);
+        return point;
+    }
+
+    public boolean modifierPointCollecte(int id, String nom, String adresse, String ville, boolean actif) {
+        if (nom == null || nom.isBlank() || ville == null || ville.isBlank()) {
+            return false;
+        }
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() == id) {
+                p.setNom(nom.trim());
+                p.setAdresse(adresse);
+                p.setVille(ville.trim());
+                p.setActif(actif);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean supprimerPointCollecte(int id) {
+        return pointsCollecte.removeIf(p -> p.getId() == id);
+    }
+
+    /** Indique qu'un point de collecte accepte un type de déchet. */
+    public boolean ajouterTypeAuPoint(int idPoint, int idType) {
+        PointCollecte point = null;
+        TypeDechet type = null;
+        for (PointCollecte p : pointsCollecte) {
+            if (p.getId() == idPoint) {
+                point = p;
+            }
+        }
+        for (TypeDechet t : typesDechet) {
+            if (t.getId() == idType) {
+                type = t;
+            }
+        }
+        if (point == null || type == null) {
+            return false;
+        }
+        point.ajouterTypeAccepte(type);
+        return true;
+    }
+
+    // ------------------------------------------------------------------
+    //  Statistiques (pour le tableau de bord admin)
+    // ------------------------------------------------------------------
+
+    public int getNombreDepotsValides() {
+        int nombre = 0;
+        for (Depot d : depots) {
+            if (Depot.STATUT_VALIDE.equals(d.getStatut())) {
+                nombre++;
+            }
+        }
+        return nombre;
+    }
+
+    public int getTotalEPDistribues() {
+        int total = 0;
+        for (Depot d : depots) {
+            if (Depot.STATUT_VALIDE.equals(d.getStatut())) {
+                total += d.getTotalEP();
+            }
+        }
+        return total;
+    }
 }
