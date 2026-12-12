@@ -1,7 +1,7 @@
 package com.ecoloop.ecoloop.controller;
 
-import com.ecoloop.ecoloop.model.Utilisateur;
-import com.ecoloop.ecoloop.service.AuthService;
+import com.ecoloop.ecoloop.model.*;
+import com.ecoloop.ecoloop.service.*;
 import java.io.IOException;
 import java.net.URL;
 import javafx.fxml.FXML;
@@ -72,6 +72,36 @@ public class ConnexionController {
         } else {
             afficherErreur("Rôle utilisateur non reconnu : " + role);
         }
+    }
+    private void chargerVueDepot(AgentMunicipal agent) {
+        try {
+            URL ressource = getClass().getResource("/com/ecoloop/ecoloop/view/depot-view.fxml");
+            if (ressource == null) {
+                afficherErreur("Vue introuvable : /com/ecoloop/ecoloop/view/depot-view.fxml");
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(ressource);
+            Parent racine = loader.load();
+
+            DepotController controller = loader.getController();
+            controller.init(AdminService.getDepotServicePartage(), agent, this::chercherCitoyenParEmail);
+
+            Stage stage = (Stage) emailField.getScene().getWindow();
+            stage.setTitle("ECOLOOP — Espace Agent Municipal (" + agent.getNomComplet() + ")");
+            stage.setScene(new Scene(racine, 950, 650));
+            stage.centerOnScreen();
+        } catch (IOException e) {
+            afficherErreur("Erreur lors du chargement de l'espace Agent : " + e.getMessage());
+        }
+    }
+
+    private Citoyen chercherCitoyenParEmail(String email) {
+        for (Utilisateur u : authService.getUtilisateurs()) {
+            if (u instanceof Citoyen && u.getEmail().equalsIgnoreCase(email.trim())) {
+                return (Citoyen) u;
+            }
+        }
+        return null;
     }
 
     @FXML
