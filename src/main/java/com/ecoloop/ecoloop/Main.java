@@ -13,13 +13,12 @@ public class Main extends Application {
     public void start(Stage stage) throws IOException {
         primaryStage = stage;
         primaryStage.setTitle("ECOLOOP - Gestion intelligente de déchets");
-        // Temporaire, à remplacer par "view/login.fxml" lors de sa implementation
-        changerVue("view/adminDashboard.fxml");
+        changerVue("view/connexion-view.fxml");
         primaryStage.show();
     }
     public static void changerVue(String fxml) throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxml));
-        Scene scene = new Scene(loader.load(), 1000,600);
+        Scene scene = new Scene(loader.load());
         primaryStage.setScene(scene);
     }
     public static void main(String[] args) {

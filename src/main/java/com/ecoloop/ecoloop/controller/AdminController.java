@@ -45,8 +45,6 @@ public class AdminController {
 
     @FXML
     public void initialize() {
-        chargerUtilisateursTestSiVide();
-
         configurerTableUtilisateurs();
         configurerTableCategories();
         configurerTablePointsCollecte();
@@ -55,20 +53,6 @@ public class AdminController {
         rafraichirCategories();
         rafraichirPointsCollecte();
         handleActualiserStats();
-    }
-
-    private void chargerUtilisateursTestSiVide() {
-        AuthService authService = new AuthService();
-        if (authService.getUtilisateurs().isEmpty()) {
-            authService.ajouterUtilisateur(new Administrateur(
-                    0, "Hachicha", "Hedi", "admin@ecoloop.tn", "admin123",
-                    "20111222", "ADM-01", "Direction", LocalDate.now(), "Administrateur principal"
-            ));
-            authService.ajouterUtilisateur(new Citoyen(
-                    0, "Ben Ali", "Sami", "sami@ecoloop.tn", "1234",
-                    "55444333", "Rue Habib Bourguiba", "Centre-ville"
-            ));
-        }
     }
     // ==================== CONFIGURATION DES TABLEAUX ==================== //
 
@@ -428,9 +412,12 @@ public class AdminController {
     @FXML
     private void handleDeconnexion() {
         new AuthService().deconnecter();
-        // TODO (après push de Fourat) : Main.changerVue("view/login.fxml");
-        afficherAlerte(Alert.AlertType.INFORMATION, "Déconnexion",
-                "Session fermée (redirection vers login.fxml à activer dès qu'elle sera disponible).");
+        try {
+            Main.changerVue("view/connexion-view.fxml");
+        } catch (IOException e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur",
+                    "Impossible de revenir à l'écran de connexion : " + e.getMessage());
+        }
     }
 
     // ==================== UTILITAIRES ==================== //
