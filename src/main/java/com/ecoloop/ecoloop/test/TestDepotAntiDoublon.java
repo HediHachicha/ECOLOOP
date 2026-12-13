@@ -44,11 +44,14 @@ public class TestDepotAntiDoublon {
         verifier("Depot valide -> statut VALIDE", Depot.STATUT_VALIDE.equals(d1.getStatut()));
         verifier("Depot valide -> total 26 EP", d1.getTotalEP() == 26);
         verifier("Depot valide -> dejaCredite = true", d1.isDejaCredite());
+        verifier("Depot valide -> solde du citoyen = 26", citoyen.getPortefeuille().getSolde() == 26);
 
         // 2. Anti-doublon : retraiter le même dépôt ne fait rien
         boolean encore = service.traiterDepot(d1);
         verifier("Anti-doublon -> retraitement renvoie false", !encore);
         verifier("Anti-doublon -> total inchange (26)", d1.getTotalEP() == 26);
+        verifier("Anti-doublon -> solde toujours 26 (pas de double credit)",
+                citoyen.getPortefeuille().getSolde() == 26);
 
         // 3. Type non accepté (Ariana n'accepte pas le métal)
         ArrayList<LigneDepot> l3 = new ArrayList<>();
@@ -56,6 +59,7 @@ public class TestDepotAntiDoublon {
         Depot d3 = service.enregistrerDepot(citoyen, agent, ariana, l3);
         verifier("Type non accepte -> REFUSE", Depot.STATUT_REFUSE.equals(d3.getStatut()));
         verifier("Type non accepte -> motif renseigne", d3.getMotifRefus() != null);
+        verifier("Depot refuse -> solde inchange (26)", citoyen.getPortefeuille().getSolde() == 26);
 
         // 4. Point inactif
         ArrayList<LigneDepot> l4 = new ArrayList<>();
@@ -75,7 +79,14 @@ public class TestDepotAntiDoublon {
         verifier("Depot vide -> REFUSE",
                 Depot.STATUT_REFUSE.equals(service.enregistrerDepot(citoyen, agent, lac, new ArrayList<>()).getStatut()));
 
-        // 6. Recherche de points
+        // 6. Deuxième dépôt valide : les points s'additionnent (26 + 3 kg de papier x 5 = 41)
+        ArrayList<LigneDepot> l7 = new ArrayList<>();
+        l7.add(new LigneDepot(1, service.getTypesDechet().get(1), 3));
+        Depot d7 = service.enregistrerDepot(citoyen, agent, lac, l7);
+        verifier("Deuxieme depot -> 15 EP", d7.getTotalEP() == 15);
+        verifier("Deuxieme depot -> solde cumule = 41", citoyen.getPortefeuille().getSolde() == 41);
+
+        // 7. Recherche de points
         verifier("Recherche ville 'tunis' -> 1 point", service.rechercherPointsParVille("tunis").size() == 1);
         verifier("Points actifs -> 3", service.getPointsActifs().size() == 3);
 
