@@ -8,6 +8,7 @@ import java.util.ArrayList;
 public class AdminService {
 
     private final AuthService authService;
+    private final RecompenseService recompenseService;
 
     private static final ArrayList<TypeDechet> typesDechet = new ArrayList<>();
     private static final ArrayList<PointCollecte> pointsCollecte = new ArrayList<>();
@@ -39,6 +40,7 @@ public class AdminService {
 
     public AdminService() {
         this.authService = new AuthService();
+        this.recompenseService = new RecompenseService();
     }
     // Permet à Main et DepotController d'utiliser exactement le même DepotService partagé.
     public static DepotService getDepotServicePartage() {return depotServicePartage;}
@@ -235,5 +237,21 @@ public class AdminService {
         return 0;
     }
 
-    // TODO (en attente de Mariem Amri) : ajouter/mettreAJourStock/supprimer Recompense
+    // ==================== 4. CATALOGUE RÉCOMPENSES ==================== //
+
+    public ArrayList<Recompense> getToutesLesRecompenses() {
+        return recompenseService.getCatalogue();
+    }
+
+    public Recompense ajouterRecompense(String nom, String description, int coutEP, int stock) {
+        return recompenseService.ajouterRecompense(nom, description, coutEP, stock);
+    }
+
+    public boolean mettreAJourStockRecompense(Recompense recompense, int nouveauStock) {
+        return recompenseService.modifierStock(recompense, nouveauStock);
+    }
+
+    public boolean supprimerRecompense(int idRecompense) {
+        return recompenseService.supprimerRecompense(idRecompense);
+    }
 }

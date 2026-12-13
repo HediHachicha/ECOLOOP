@@ -67,10 +67,31 @@ public class ConnexionController {
                 chargerVue("/com/ecoloop/ecoloop/view/citoyenDashboard.fxml",
                         "ECOLOOP — Espace Citoyen (" + utilisateur.getNomComplet() + ")");
             } else {
-                afficherInfoConnexion(utilisateur);
+                chargerVueRecompenses((Citoyen) utilisateur);
             }
         } else {
             afficherErreur("Rôle utilisateur non reconnu : " + role);
+        }
+    }
+    private void chargerVueRecompenses(Citoyen citoyen) {
+        try {
+            URL ressource = getClass().getResource("/com/ecoloop/ecoloop/view/recompense-view.fxml");
+            if (ressource == null) {
+                afficherInfoConnexion(citoyen);
+                return;
+            }
+            FXMLLoader loader = new FXMLLoader(ressource);
+            Parent racine = loader.load();
+
+            RecompenseController controller = loader.getController();
+            controller.init(citoyen);
+
+            Stage stage = (Stage) emailField.getScene().getWindow();
+            stage.setTitle("ECOLOOP — Espace Citoyen (" + citoyen.getNomComplet() + ")");
+            stage.setScene(new Scene(racine, 900, 620));
+            stage.centerOnScreen();
+        } catch (IOException e) {
+            afficherErreur("Erreur lors du chargement de l'espace Citoyen : " + e.getMessage());
         }
     }
     private void chargerVueDepot(AgentMunicipal agent) {
