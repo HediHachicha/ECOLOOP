@@ -4,6 +4,7 @@ public class Citoyen extends Utilisateur {
 
     private String adresse;
     private String quartier;
+    private final PortefeuilleEP portefeuille = new PortefeuilleEP();
 
     public Citoyen() {
         super();
@@ -22,4 +23,5 @@ public class Citoyen extends Utilisateur {
 
     public String getQuartier() { return quartier; }
     public void setQuartier(String quartier) { this.quartier = quartier; }
+    public PortefeuilleEP getPortefeuille() { return portefeuille; }
 }
