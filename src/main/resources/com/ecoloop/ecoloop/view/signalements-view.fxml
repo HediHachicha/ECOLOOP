@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ecoloop.ecoloop.controller.SignalementsController" prefWidth="900.0" prefHeight="620.0">
+   <top>
+      <VBox spacing="4.0">
+         <padding>
+            <Insets bottom="8.0" left="16.0" right="16.0" top="12.0" />
+         </padding>
+         <children>
+            <Label text="Espace Citoyen — Signalements" style="-fx-font-size: 20px; -fx-font-weight: bold;" />
+            <Label text="Signalez un déchet abandonné et suivez l'avancement de vos signalements." />
+         </children>
+      </VBox>
+   </top>
+   <center>
+      <TabPane tabClosingPolicy="UNAVAILABLE">
+         <tabs>
+            <!-- ========== Onglet 1 : Nouveau signalement ========== -->
+            <Tab text="Nouveau signalement">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="Catégorie :" />
+                              <ComboBox fx:id="cbCategorie" prefWidth="260.0" promptText="Choisir une catégorie" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Label text="Localisation :" />
+                              <TextField fx:id="tfLocalisation" promptText="ex. Rue de la Liberté, Tunis" prefWidth="400.0" />
+                           </children>
+                        </HBox>
+                        <Label text="Description :" />
+                        <TextArea fx:id="taDescription" promptText="Décrivez le déchet abandonné..." prefRowCount="5" wrapText="true" />
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button text="Joindre une photo" onAction="#onJoindrePhoto" />
+                              <Label fx:id="lblPhoto" text="Aucune photo" />
+                           </children>
+                        </HBox>
+                        <HBox spacing="10.0">
+                           <children>
+                              <Button text="Envoyer le signalement" onAction="#onEnvoyer" />
+                              <Button text="Effacer" onAction="#onEffacer" />
+                           </children>
+                        </HBox>
+                        <Label fx:id="lblMessage" text="" wrapText="true" />
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+
+            <!-- ========== Onglet 2 : Mes signalements ========== -->
+            <Tab text="Mes signalements">
+               <content>
+                  <VBox spacing="10.0">
+                     <padding>
+                        <Insets bottom="12.0" left="16.0" right="16.0" top="12.0" />
+                     </padding>
+                     <children>
+                        <Button text="Actualiser" onAction="#onActualiser" />
+                        <TableView fx:id="tvSignalements" prefHeight="440.0">
+                           <columns>
+                              <TableColumn fx:id="colId" text="N°" prefWidth="60.0" />
+                              <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="170.0" />
+                              <TableColumn fx:id="colLocalisation" text="Localisation" prefWidth="260.0" />
+                              <TableColumn fx:id="colDate" text="Date" prefWidth="150.0" />
+                              <TableColumn fx:id="colStatut" text="Statut" prefWidth="160.0" />
+                           </columns>
+                        </TableView>
+                     </children>
+                  </VBox>
+               </content>
+            </Tab>
+         </tabs>
+      </TabPane>
+   </center>
+   <bottom>
+      <HBox spacing="10.0">
+         <padding>
+            <Insets bottom="10.0" left="16.0" right="16.0" top="6.0" />
+         </padding>
+         <children>
+            <Button text="Se déconnecter" onAction="#onDeconnexion" />
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>
