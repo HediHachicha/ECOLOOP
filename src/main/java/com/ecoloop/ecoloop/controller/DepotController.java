@@ -1,12 +1,8 @@
 package com.ecoloop.ecoloop.controller;
 
-import com.ecoloop.ecoloop.model.AgentMunicipal;
-import com.ecoloop.ecoloop.model.Citoyen;
-import com.ecoloop.ecoloop.model.Depot;
-import com.ecoloop.ecoloop.model.LigneDepot;
-import com.ecoloop.ecoloop.model.PointCollecte;
-import com.ecoloop.ecoloop.model.TypeDechet;
-import com.ecoloop.ecoloop.service.DepotService;
+
+import com.ecoloop.ecoloop.model.*;
+import com.ecoloop.ecoloop.service.*;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -102,6 +98,19 @@ public class DepotController {
         });
 
         mettreAJourTotal();
+        // Chargement automatique par défaut si init(...) n'est pas appelé par le parent
+        AuthService authService = new AuthService();
+        Utilisateur connecte = authService.getUtilisateurConnecte();
+        AgentMunicipal agentConnecte = (connecte instanceof AgentMunicipal) ? (AgentMunicipal) connecte : null;
+
+        init(AdminService.getDepotServicePartage(), agentConnecte, email -> {
+            for (Utilisateur u : authService.getUtilisateurs()) {
+                if (u instanceof Citoyen && u.getEmail().equalsIgnoreCase(email.trim())) {
+                    return (Citoyen) u;
+                }
+            }
+            return null;
+        });
     }
 
     /**

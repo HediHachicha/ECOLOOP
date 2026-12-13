@@ -61,6 +61,10 @@ public class RecompenseController {
         colonne(colTrMontant, t -> (TransactionEP.TYPE_CREDIT.equals(t.getType()) ? "+" : "-") + t.getMontant());
         colonne(colTrDescription, TransactionEP::getDescription);
         colonne(colTrSolde, t -> String.valueOf(t.getSoldeApres()));
+        com.ecoloop.ecoloop.model.Utilisateur u = new com.ecoloop.ecoloop.service.AuthService().getUtilisateurConnecte();
+        if (u instanceof Citoyen) {
+            init((Citoyen) u);
+        }
     }
 
     /** À appeler juste après FXMLLoader.load(). */

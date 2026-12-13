@@ -20,6 +20,7 @@ public class Main extends Application {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxml));
         Scene scene = new Scene(loader.load());
         primaryStage.setScene(scene);
+        primaryStage.centerOnScreen();
     }
     public static void main(String[] args) {
         launch(args);

@@ -9,6 +9,7 @@ public class AdminService {
 
     private final AuthService authService;
     private final RecompenseService recompenseService;
+    private final SignalementService signalementService = new SignalementService();
 
     private static final ArrayList<TypeDechet> typesDechet = new ArrayList<>();
     private static final ArrayList<PointCollecte> pointsCollecte = new ArrayList<>();
@@ -232,11 +233,15 @@ public class AdminService {
         return total;
     }
 
-    // En attente des classes Signalement / SignalementService (Edam)
     public int getNombreSignalementsResolus() {
-        return 0;
+        int compteur = 0;
+        for (Signalement s : signalementService.getTousLesSignalements()) {
+            if (Signalement.RESOLU.equals(s.getStatut())) {
+                compteur++;
+            }
+        }
+        return compteur;
     }
-
     // ==================== 4. CATALOGUE RÉCOMPENSES ==================== //
 
     public ArrayList<Recompense> getToutesLesRecompenses() {
