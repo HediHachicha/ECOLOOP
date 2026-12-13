@@ -1,13 +1,8 @@
 package com.ecoloop.ecoloop.controller;
 
 import com.ecoloop.ecoloop.Main;
-import com.ecoloop.ecoloop.model.Citoyen;
-import com.ecoloop.ecoloop.model.Signalement;
-import com.ecoloop.ecoloop.model.TypeDechet;
-import com.ecoloop.ecoloop.model.Utilisateur;
-import com.ecoloop.ecoloop.service.AuthService;
-import com.ecoloop.ecoloop.service.DepotService;
-import com.ecoloop.ecoloop.service.SignalementService;
+import com.ecoloop.ecoloop.model.*;
+import com.ecoloop.ecoloop.service.*;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.ComboBox;
@@ -63,7 +58,7 @@ public class SignalementsController {
         }
 
         // Catégories : à ajuster selon DepotService (voir remarque)
-        cbCategorie.getItems().setAll(new DepotService().getTypesDechet());
+        cbCategorie.getItems().setAll(AdminService.getDepotServicePartage().getTypesDechet());
 
         actualiserTableau();
     }
