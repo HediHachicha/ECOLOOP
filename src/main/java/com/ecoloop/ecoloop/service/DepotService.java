@@ -78,9 +78,8 @@ public class DepotService {
         }
 
         int total = depot.calculerTotalEP();
-        // TODO (dès que Mariem Amri aura poussé PortefeuilleEP et qu'il sera ajouté dans Citoyen) :
-        // depot.getCitoyen().getPortefeuille().crediter(total,
-        //         "Dépôt n°" + depot.getId() + " – " + depot.getPointCollecte().getNom());
+        depot.getCitoyen().getPortefeuille().crediter(total,
+                "Dépôt n°" + depot.getId() + " – " + depot.getPointCollecte().getNom());
         depot.setDejaCredite(true);
         depot.setStatut(Depot.STATUT_VALIDE);
 

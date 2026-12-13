@@ -61,6 +61,9 @@ public class RecompenseService {
         }
         return res;
     }
+    public boolean supprimerRecompense(int idRecompense) {
+        return catalogue.removeIf(r -> r.getId() == idRecompense);
+    }
 
     // ==================== Échange ====================
 

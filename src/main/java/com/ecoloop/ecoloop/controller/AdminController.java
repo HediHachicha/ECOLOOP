@@ -17,6 +17,7 @@ import java.time.LocalDate;
 public class AdminController {
 
     private final AdminService adminService = new AdminService();
+    private final ObservableList<Recompense> recompensesObs = FXCollections.observableArrayList();
     private final ObservableList<Utilisateur> utilisateursObs = FXCollections.observableArrayList();
     private final ObservableList<TypeDechet> categoriesObs = FXCollections.observableArrayList();
     private final ObservableList<PointCollecte> pointsObs = FXCollections.observableArrayList();
@@ -38,7 +39,7 @@ public class AdminController {
 
     // Onglet Récompenses (en attente de Recompense.java)
     @FXML private TextField txtNomRecompense, txtDescRecompense, txtCoutEP, txtStockRecompense;
-    @FXML private TableView<?> tableRecompenses;
+    @FXML private TableView<Recompense> tableRecompenses;
 
     // Onglet Statistiques
     @FXML private Label lblStatUtilisateurs, lblStatPointsEtTypes, lblStatSignalements, lblStatDepots, lblStatEP;
@@ -53,6 +54,8 @@ public class AdminController {
         rafraichirCategories();
         rafraichirPointsCollecte();
         handleActualiserStats();
+        configurerTableRecompenses();
+        rafraichirRecompenses();
     }
     // ==================== CONFIGURATION DES TABLEAUX ==================== //
 
@@ -147,6 +150,46 @@ public class AdminController {
             }
         });
     }
+    private void configurerTableRecompenses() {
+        TableColumn<Recompense, Number> colId = new TableColumn<>("ID");
+        colId.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getId()));
+        colId.setPrefWidth(50);
+
+        TableColumn<Recompense, String> colNom = new TableColumn<>("Produit");
+        colNom.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getNom()));
+        colNom.setPrefWidth(190);
+
+        TableColumn<Recompense, String> colDesc = new TableColumn<>("Description");
+        colDesc.setCellValueFactory(data -> new SimpleStringProperty(data.getValue().getDescription()));
+        colDesc.setPrefWidth(260);
+
+        TableColumn<Recompense, Number> colCout = new TableColumn<>("Coût (EP)");
+        colCout.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getCoutEP()));
+        colCout.setPrefWidth(95);
+
+        TableColumn<Recompense, Number> colStock = new TableColumn<>("Stock");
+        colStock.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getStock()));
+        colStock.setPrefWidth(80);
+
+        TableColumn<Recompense, String> colDispo = new TableColumn<>("Disponibilité");
+        colDispo.setCellValueFactory(data -> new SimpleStringProperty(
+                data.getValue().isDisponible() ? "Disponible" : "Rupture"
+        ));
+        colDispo.setPrefWidth(100);
+
+        tableRecompenses.getColumns().setAll(colId, colNom, colDesc, colCout, colStock, colDispo);
+        tableRecompenses.setItems(recompensesObs);
+
+        // Pré-remplissage à la sélection d'une ligne
+        tableRecompenses.getSelectionModel().selectedItemProperty().addListener((obs, oldVal, newVal) -> {
+            if (newVal != null) {
+                txtNomRecompense.setText(newVal.getNom());
+                txtDescRecompense.setText(newVal.getDescription());
+                txtCoutEP.setText(String.valueOf(newVal.getCoutEP()));
+                txtStockRecompense.setText(String.valueOf(newVal.getStock()));
+            }
+        });
+    }
 // ==================== RAFRAÎCHISSEMENT ====================
 
     private void rafraichirUtilisateurs() {
@@ -163,6 +206,11 @@ public class AdminController {
     private void rafraichirPointsCollecte() {
         pointsObs.setAll(adminService.getTousLesPointsCollecte());
         tablePointsCollecte.refresh();
+    }
+
+    private void rafraichirRecompenses() {
+        recompensesObs.setAll(adminService.getToutesLesRecompenses());
+        tableRecompenses.refresh();
     }
 // ==================== ACTIONS : UTILISATEURS ====================
 
@@ -382,7 +430,6 @@ public class AdminController {
         rafraichirPointsCollecte();
         handleActualiserStats();
     }
-
     // ==================== ACTIONS : STATISTIQUES ==================== //
 
     @FXML
@@ -403,21 +450,67 @@ public class AdminController {
         lblStatEP.setText("Eco Points distribués : " + adminService.getTotalEPDistribues());
     }
 
-    // ==================== EN ATTENTE (RÉCOMPENSES & LOGIN) ==================== //
-
-    @FXML private void handleAjouterRecompense() { /* TODO après push de Mariem Amri */ }
-    @FXML private void handleMajStock() { /* TODO après push de Mariem Amri */ }
-    @FXML private void handleSupprimerRecompense() { /* TODO après push de Mariem Amri */ }
+    // ==================== ACTIONS : RÉCOMPENSES ==================== //
 
     @FXML
-    private void handleDeconnexion() {
-        new AuthService().deconnecter();
-        try {
-            Main.changerVue("view/connexion-view.fxml");
-        } catch (IOException e) {
-            afficherAlerte(Alert.AlertType.ERROR, "Erreur",
-                    "Impossible de revenir à l'écran de connexion : " + e.getMessage());
+    private void handleAjouterRecompense() {
+        if (txtNomRecompense.getText().isBlank() || txtCoutEP.getText().isBlank()
+                || txtStockRecompense.getText().isBlank()) {
+            afficherAlerte(Alert.AlertType.WARNING, "Champs manquants",
+                    "Veuillez remplir le nom, le coût en EP et le stock.");
+            return;
         }
+        int cout, stock;
+        try {
+            cout = Integer.parseInt(txtCoutEP.getText().trim());
+            stock = Integer.parseInt(txtStockRecompense.getText().trim());
+        } catch (NumberFormatException e) {
+            afficherAlerte(Alert.AlertType.WARNING, "Format invalide",
+                    "Le coût et le stock doivent être des nombres entiers.");
+            return;
+        }
+        if (cout <= 0 || stock < 0) {
+            afficherAlerte(Alert.AlertType.WARNING, "Valeurs invalides",
+                    "Le coût doit être strictement positif et le stock ne peut pas être négatif.");
+            return;
+        }
+
+        adminService.ajouterRecompense(txtNomRecompense.getText(), txtDescRecompense.getText(), cout, stock);
+        viderFormulaireRecompense();
+        rafraichirRecompenses();
+    }    @FXML
+    private void handleMajStock() {
+        Recompense selectionnee = tableRecompenses.getSelectionModel().getSelectedItem();
+        if (selectionnee == null) {
+            afficherAlerte(Alert.AlertType.WARNING, "Aucune sélection",
+                    "Sélectionnez une récompense dans le tableau.");
+            return;
+        }
+        int nouveauStock;
+        try {
+            nouveauStock = Integer.parseInt(txtStockRecompense.getText().trim());
+        } catch (NumberFormatException e) {
+            afficherAlerte(Alert.AlertType.WARNING, "Format invalide",
+                    "Le stock doit être un nombre entier positif ou nul.");
+            return;
+        }
+        if (!adminService.mettreAJourStockRecompense(selectionnee, nouveauStock)) {
+            afficherAlerte(Alert.AlertType.WARNING, "Stock invalide",
+                    "Le stock ne peut pas être négatif.");
+            return;
+        }
+        rafraichirRecompenses();
+    }    @FXML
+    private void handleSupprimerRecompense() {
+        Recompense selectionnee = tableRecompenses.getSelectionModel().getSelectedItem();
+        if (selectionnee == null) {
+            afficherAlerte(Alert.AlertType.WARNING, "Aucune sélection",
+                    "Sélectionnez une récompense à supprimer.");
+            return;
+        }
+        adminService.supprimerRecompense(selectionnee.getId());
+        viderFormulaireRecompense();
+        rafraichirRecompenses();
     }
 
     // ==================== UTILITAIRES ==================== //
@@ -432,6 +525,12 @@ public class AdminController {
         txtDepartementAgent.clear();
         txtZoneAgent.clear();
     }
+    private void viderFormulaireRecompense() {
+        txtNomRecompense.clear();
+        txtDescRecompense.clear();
+        txtCoutEP.clear();
+        txtStockRecompense.clear();
+    }
 
     private void viderFormulairePoint() {
         txtNomPoint.clear();
@@ -445,5 +544,16 @@ public class AdminController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @FXML
+    private void handleDeconnexion() {
+        new AuthService().deconnecter();
+        try {
+            Main.changerVue("view/connexion-view.fxml");
+        } catch (IOException e) {
+            afficherAlerte(Alert.AlertType.ERROR, "Erreur",
+                    "Impossible de revenir à l'écran de connexion : " + e.getMessage());
+        }
     }
 }
