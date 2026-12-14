@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<TabPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+         fx:controller="com.ecoloop.ecoloop.controller.InterventionController"
+         stylesheets="@style.css" tabClosingPolicy="UNAVAILABLE">
+   <tabs>
+      <!-- ========== Onglet 1 : Signalements ========== -->
+      <Tab text="Signalements à traiter">
+         <content>
+            <VBox spacing="10.0" styleClass="page">
+               <padding><Insets bottom="12.0" left="16.0" right="16.0" top="12.0" /></padding>
+               <children>
+                  <Label text="Interventions de nettoyage" styleClass="titre" />
+                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                     <children>
+                        <ComboBox fx:id="cbStatut" prefWidth="160.0" />
+                        <ComboBox fx:id="cbCategorie" prefWidth="160.0" />
+                        <TextField fx:id="tfZone" promptText="Zone / localisation" />
+                        <Button text="Filtrer" onAction="#onFiltrer" />
+                        <Button text="Réinitialiser" onAction="#onReinitialiser" styleClass="secondaire" />
+                     </children>
+                  </HBox>
+                  <TableView fx:id="tvSignalements" VBox.vgrow="ALWAYS">
+                     <columns>
+                        <TableColumn fx:id="colId" text="N°" prefWidth="50.0" />
+                        <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="140.0" />
+                        <TableColumn fx:id="colLocalisation" text="Localisation" prefWidth="260.0" />
+                        <TableColumn fx:id="colDate" text="Date" prefWidth="150.0" />
+                        <TableColumn fx:id="colStatut" text="Statut" prefWidth="140.0" />
+                     </columns>
+                  </TableView>
+                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                     <children>
+                        <Label text="Planifier le :" />
+                        <DatePicker fx:id="dpDate" />
+                        <TextField fx:id="tfHeure" prefWidth="70.0" />
+                        <Button text="Prendre en charge" onAction="#onPrendreEnCharge" />
+                        <Button text="Démarrer" onAction="#onDemarrer" />
+                     </children>
+                  </HBox>
+                  <HBox spacing="10.0" alignment="CENTER_LEFT">
+                     <children>
+                        <TextField fx:id="tfCommentaire" promptText="Commentaire de clôture" HBox.hgrow="ALWAYS" />
+                        <Button text="Clôturer" onAction="#onCloturer" />
+                     </children>
+                  </HBox>
+                  <Label fx:id="lblMessage" />
+               </children>
+            </VBox>
+         </content>
+      </Tab>
+      <!-- ========== Onglet 2 : Historique ========== -->
+      <Tab text="Historique">
+         <content>
+            <TableView fx:id="tvHistorique">
+               <columns>
+                  <TableColumn fx:id="colHId" text="N°" prefWidth="50.0" />
+                  <TableColumn fx:id="colHSignalement" text="Signalement" prefWidth="260.0" />
+                  <TableColumn fx:id="colHPlanifiee" text="Planifiée le" prefWidth="140.0" />
+                  <TableColumn fx:id="colHFin" text="Terminée le" prefWidth="140.0" />
+                  <TableColumn fx:id="colHStatut" text="Statut" prefWidth="110.0" />
+                  <TableColumn fx:id="colHCommentaire" text="Commentaire" prefWidth="220.0" />
+               </columns>
+            </TableView>
+         </content>
+      </Tab>
+   </tabs>
+</TabPane>
