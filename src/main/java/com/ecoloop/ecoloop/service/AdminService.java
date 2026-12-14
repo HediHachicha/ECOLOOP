@@ -230,6 +230,7 @@ public class AdminService {
                 total += d.getTotalEP();
             }
         }
+        total += getNombreSignalementsResolus() * InterventionService.EP_PAR_INTERVENTION;
         return total;
     }
 

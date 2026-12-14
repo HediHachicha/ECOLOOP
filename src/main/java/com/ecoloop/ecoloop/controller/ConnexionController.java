@@ -1,5 +1,6 @@
 package com.ecoloop.ecoloop.controller;
 
+import com.ecoloop.ecoloop.Main;
 import com.ecoloop.ecoloop.model.*;
 import com.ecoloop.ecoloop.service.*;
 import java.io.IOException;
@@ -142,6 +143,10 @@ public class ConnexionController {
             Stage stage = (Stage) emailField.getScene().getWindow();
             stage.setTitle(titreFenetre);
             stage.setScene(new Scene(racine));
+            URL css = Main.class.getResource("view/style.css");
+            if (css != null) {
+                stage.getScene().getStylesheets().add(css.toExternalForm());
+            }
             stage.centerOnScreen();
         } catch (IOException e) {
             afficherErreur("Erreur lors du chargement de l'écran : " + e.getMessage());

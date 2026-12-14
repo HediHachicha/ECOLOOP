@@ -6,6 +6,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.net.URL;
 
 public class Main extends Application {
     private static Stage primaryStage;
@@ -19,6 +20,10 @@ public class Main extends Application {
     public static void changerVue(String fxml) throws IOException {
         FXMLLoader loader = new FXMLLoader(Main.class.getResource(fxml));
         Scene scene = new Scene(loader.load());
+        URL css = Main.class.getResource("view/style.css");
+        if (css != null) {
+            scene.getStylesheets().add(css.toExternalForm());
+        }
         primaryStage.setScene(scene);
         primaryStage.centerOnScreen();
     }
