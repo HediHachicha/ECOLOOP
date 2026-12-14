@@ -60,6 +60,7 @@ public class AdminController {
     // ==================== CONFIGURATION DES TABLEAUX ==================== //
 
     private void configurerTableUtilisateurs() {
+        tableUtilisateurs.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         TableColumn<Utilisateur, Number> colId = new TableColumn<>("ID");
         colId.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getId()));
         colId.setPrefWidth(50);
@@ -89,6 +90,7 @@ public class AdminController {
     }
 
     private void configurerTableCategories() {
+        tableCategories.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         TableColumn<TypeDechet, Number> colId = new TableColumn<>("ID");
         colId.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getId()));
         colId.setPrefWidth(60);
@@ -114,6 +116,7 @@ public class AdminController {
     }
 
     private void configurerTablePointsCollecte() {
+        tablePointsCollecte.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         TableColumn<PointCollecte, Number> colId = new TableColumn<>("ID");
         colId.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getId()));
         colId.setPrefWidth(50);
@@ -151,6 +154,7 @@ public class AdminController {
         });
     }
     private void configurerTableRecompenses() {
+        tableRecompenses.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN);
         TableColumn<Recompense, Number> colId = new TableColumn<>("ID");
         colId.setCellValueFactory(data -> new SimpleIntegerProperty(data.getValue().getId()));
         colId.setPrefWidth(50);

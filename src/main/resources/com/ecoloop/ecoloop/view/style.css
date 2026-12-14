@@ -1,7 +1,189 @@
-/* Feuille de style commune ECOLOOP */
-.root { -fx-font-family: "Segoe UI", sans-serif; -fx-font-size: 13px; }
-.titre { -fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1B5E20; }
-.button { -fx-background-color: #2E7D32; -fx-text-fill: white; -fx-background-radius: 4; -fx-padding: 6 14; }
-.button:hover { -fx-background-color: #1B5E20; }
-.button.secondaire { -fx-background-color: #DDE7DF; -fx-text-fill: #1B5E20; }
-.table-row-cell:selected { -fx-background-color: #C8E6C9; }
+/* ==================== BASE & FOND ==================== */
+.root {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-size: 13px;
+    -fx-background-color: #F4F7F5;
+    -fx-text-fill: #1E2923;
+}
+
+/* ==================== BARRE SUPÉRIEURE (HEADER) ==================== */
+.topbar {
+    -fx-background-color: linear-gradient(to right, #1B5E20, #2E7D32);
+    -fx-padding: 14 22;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.14), 8, 0, 0, 2);
+}
+
+.topbar-titre {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+/* ==================== TITRES & CARTES ==================== */
+.titre {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1B5E20;
+}
+
+.sous-titre {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2E4738;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #E0E8E3;
+    -fx-border-radius: 10;
+    -fx-padding: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 10, 0, 0, 3);
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: #D5E3DA;
+    -fx-border-width: 1 1 1 4;
+    -fx-border-left-color: #2E7D32;
+    -fx-border-radius: 10;
+    -fx-padding: 14 18;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+}
+
+/* ==================== BOUTONS ==================== */
+.button {
+    -fx-background-color: #2E7D32;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 7 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #1B5E20;
+}
+
+.button.secondaire {
+    -fx-background-color: #E3ECE6;
+    -fx-text-fill: #1B5E20;
+}
+
+.button.secondaire:hover {
+    -fx-background-color: #D0DFD5;
+}
+
+.button.danger {
+    -fx-background-color: #C62828;
+    -fx-text-fill: white;
+}
+
+.button.danger:hover {
+    -fx-background-color: #8E0000;
+}
+
+.button.topbar-btn {
+    -fx-background-color: rgba(255, 255, 255, 0.18);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255, 255, 255, 0.45);
+    -fx-border-radius: 7;
+}
+
+.button.topbar-btn:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.30);
+}
+
+/* ==================== CHAMPS DE SAISIE ==================== */
+.text-field, .password-field, .text-area {
+    -fx-background-color: white;
+    -fx-border-color: #C8D4CD;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 7 10;
+}
+
+.combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #C8D4CD;
+    -fx-border-radius: 7;
+    -fx-background-radius: 7;
+    -fx-padding: 2 4;
+}
+
+.text-field:focus, .password-field:focus, .text-area:focus,
+.combo-box:focus, .date-picker:focus {
+    -fx-border-color: #2E7D32;
+    -fx-border-width: 1.5;
+}
+
+/* ==================== ONGLETS (TABPANE) ÉPURÉS ==================== */
+.tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: white;
+    -fx-border-color: #E0E8E3;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 10 18;
+    -fx-cursor: hand;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #54665B;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab::selection {
+    -fx-border-color: #2E7D32;
+}
+
+.tab-pane .tab::selection .tab-label {
+    -fx-text-fill: #1B5E20;
+}
+
+/* ==================== TABLEAUX (TABLEVIEW) ==================== */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #DCE5DF;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #EDF4EF;
+    -fx-background-radius: 8 8 0 0;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent #DCE5DF #DCE5DF transparent;
+    -fx-padding: 9 8;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #1B5E20;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-cell-size: 34px;
+    -fx-border-color: transparent transparent #F0F4F1 transparent;
+}
+
+.table-row-cell:hover {
+    -fx-background-color: #E8F5E9;
+}
+
+.table-row-cell::selection {
+    -fx-background-color: #C8E6C9;
+}
+
+.table-row-cell::selection .text {
+    -fx-fill: #1B5E20;
+}

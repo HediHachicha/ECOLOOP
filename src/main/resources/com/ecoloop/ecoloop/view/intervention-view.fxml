@@ -25,6 +25,9 @@
                      </children>
                   </HBox>
                   <TableView fx:id="tvSignalements" VBox.vgrow="ALWAYS">
+                     <columnResizePolicy>
+                        <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+                     </columnResizePolicy>
                      <columns>
                         <TableColumn fx:id="colId" text="N°" prefWidth="50.0" />
                         <TableColumn fx:id="colCategorie" text="Catégorie" prefWidth="140.0" />
@@ -57,6 +60,9 @@
       <Tab text="Historique">
          <content>
             <TableView fx:id="tvHistorique">
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY_FLEX_LAST_COLUMN"/>
+               </columnResizePolicy>
                <columns>
                   <TableColumn fx:id="colHId" text="N°" prefWidth="50.0" />
                   <TableColumn fx:id="colHSignalement" text="Signalement" prefWidth="260.0" />
