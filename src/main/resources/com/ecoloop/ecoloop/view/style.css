@@ -1,16 +1,53 @@
-/* ==================== BASE & FOND ==================== */
+/* =====================================================================
+   ECOLOOP - Thème graphique (vert forêt / vert écologique / blanc cassé)
+   Palette : forêt #174D3B | principal #399B70 | menthe #DDF1E5
+             fond #F4F7F4 | or (Eco Points) #E8B957 | texte #29352F
+   ===================================================================== */
+
+/* ==================== BASE ==================== */
 .root {
-    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-font-family: "Segoe UI", "Inter", "Helvetica Neue", Arial, sans-serif;
     -fx-font-size: 13px;
-    -fx-background-color: #F4F7F5;
-    -fx-text-fill: #1E2923;
+    -fx-background-color: #F4F7F4;
+    -fx-text-fill: #29352F;
+    -fx-focus-color: #399B70;
+    -fx-faint-focus-color: transparent;
 }
 
-/* ==================== BARRE SUPÉRIEURE (HEADER) ==================== */
+.label {
+    -fx-text-fill: #29352F;
+}
+
+.app-root {
+    -fx-background-color: #F4F7F4;
+}
+
+.page {
+    -fx-background-color: #F4F7F4;
+}
+
+/* ==================== BARRE SUPÉRIEURE ==================== */
 .topbar {
-    -fx-background-color: linear-gradient(to right, #1B5E20, #2E7D32);
-    -fx-padding: 14 22;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.14), 8, 0, 0, 2);
+    -fx-background-color: linear-gradient(to right, #174D3B, #20694F);
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(23, 77, 59, 0.30), 10, 0, 0, 3);
+}
+
+.topbar-brand {
+    -fx-text-fill: white;
+    -fx-font-size: 19px;
+    -fx-font-weight: bold;
+}
+
+.topbar-sub {
+    -fx-text-fill: #CDEBDA;
+    -fx-font-size: 12px;
+}
+
+.topbar-role {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }
 
 .topbar-titre {
@@ -19,171 +56,580 @@
     -fx-font-weight: bold;
 }
 
-/* ==================== TITRES & CARTES ==================== */
-.titre {
-    -fx-font-size: 20px;
+/* ==================== TITRES ==================== */
+.page-title, .titre {
+    -fx-font-size: 22px;
     -fx-font-weight: bold;
-    -fx-text-fill: #1B5E20;
+    -fx-text-fill: #174D3B;
 }
 
-.sous-titre {
-    -fx-font-size: 14px;
+.page-subtitle {
+    -fx-font-size: 13px;
+    -fx-text-fill: #5E7167;
+}
+
+.section-title, .sous-titre {
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
-    -fx-text-fill: #2E4738;
+    -fx-text-fill: #174D3B;
+}
+
+.field-label {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #3D5247;
+}
+
+.muted {
+    -fx-font-size: 11px;
+    -fx-text-fill: #7A8C82;
+}
+
+.message {
+    -fx-font-weight: bold;
+}
+
+/* ==================== CARTES ==================== */
+.page-header {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #DCE8E0 transparent;
+    -fx-padding: 14 22 14 22;
 }
 
 .card {
     -fx-background-color: white;
-    -fx-background-radius: 10;
-    -fx-border-color: #E0E8E3;
-    -fx-border-radius: 10;
-    -fx-padding: 16;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.05), 10, 0, 0, 3);
+    -fx-background-radius: 14;
+    -fx-border-color: #DCE8E0;
+    -fx-border-radius: 14;
+    -fx-padding: 18;
+    -fx-effect: dropshadow(gaussian, rgba(23, 77, 59, 0.08), 14, 0, 0, 4);
 }
 
 .stat-card {
     -fx-background-color: white;
-    -fx-background-radius: 10;
-    -fx-border-color: #D5E3DA;
-    -fx-border-width: 1 1 1 4;
-    -fx-border-left-color: #2E7D32;
-    -fx-border-radius: 10;
-    -fx-padding: 14 18;
-    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.04), 8, 0, 0, 2);
+    -fx-background-radius: 14;
+    -fx-border-color: #DCE8E0 #DCE8E0 #DCE8E0 #399B70;
+    -fx-border-width: 1 1 1 6;
+    -fx-border-radius: 14;
+    -fx-padding: 14 18 14 18;
+    -fx-effect: dropshadow(gaussian, rgba(23, 77, 59, 0.08), 12, 0, 0, 3);
+}
+
+.stat-card.gold {
+    -fx-border-color: #F0E2BC #F0E2BC #F0E2BC #E8B957;
+}
+
+.stat-caption {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #5E7167;
+}
+
+.stat-value {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #174D3B;
+}
+
+.photo-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #DCE8E0;
+    -fx-border-radius: 14;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(gaussian, rgba(23, 77, 59, 0.08), 10, 0, 0, 3);
+}
+
+/* Solde Eco Points (doré) */
+.solde-card {
+    -fx-background-color: linear-gradient(to right, #E8B957, #F3D182);
+    -fx-background-radius: 14;
+    -fx-padding: 10 22 10 22;
+    -fx-effect: dropshadow(gaussian, rgba(232, 185, 87, 0.45), 12, 0, 0, 3);
+}
+
+.solde-caption {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #6B4E0E;
+}
+
+.solde-value {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #29352F;
+}
+
+.total-ep {
+    -fx-background-color: #FBEFD0;
+    -fx-text-fill: #6B4E0E;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 8 18 8 18;
+}
+
+/* ==================== PAGES D'AUTHENTIFICATION ==================== */
+.auth-root {
+    -fx-background-color: #F4F7F4;
+}
+
+.auth-hero {
+    -fx-background-color: linear-gradient(to bottom, #174D3B, #1F6B4F);
+    -fx-padding: 36;
+}
+
+.hero-title {
+    -fx-text-fill: white;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+.hero-text {
+    -fx-text-fill: #CDEBDA;
+    -fx-font-size: 13px;
+}
+
+.auth-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18;
+    -fx-border-color: #DCE8E0;
+    -fx-border-radius: 18;
+    -fx-padding: 32 36 32 36;
+    -fx-effect: dropshadow(gaussian, rgba(23, 77, 59, 0.14), 20, 0, 0, 6);
+}
+
+.message-erreur {
+    -fx-text-fill: #B3261E;
+    -fx-background-color: #FDECEC;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-font-size: 12px;
+}
+
+.hyperlink {
+    -fx-text-fill: #2E8660;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #174D3B;
+    -fx-underline: true;
+}
+
+.separator .line {
+    -fx-border-color: #E3ECE6;
+    -fx-border-width: 1 0 0 0;
 }
 
 /* ==================== BOUTONS ==================== */
 .button {
-    -fx-background-color: #2E7D32;
+    -fx-background-color: #399B70;
+    -fx-background-radius: 9;
+    -fx-background-insets: 0;
     -fx-text-fill: white;
     -fx-font-weight: bold;
-    -fx-background-radius: 7;
-    -fx-padding: 7 16;
+    -fx-font-size: 13px;
+    -fx-padding: 9 18 9 18;
     -fx-cursor: hand;
 }
 
 .button:hover {
-    -fx-background-color: #1B5E20;
+    -fx-background-color: #2E8660;
+}
+
+.button:pressed {
+    -fx-background-color: #174D3B;
+}
+
+.button:disabled {
+    -fx-opacity: 0.5;
 }
 
 .button.secondaire {
-    -fx-background-color: #E3ECE6;
-    -fx-text-fill: #1B5E20;
+    -fx-background-color: #E4F2E9;
+    -fx-text-fill: #174D3B;
 }
 
 .button.secondaire:hover {
-    -fx-background-color: #D0DFD5;
+    -fx-background-color: #D2E9DB;
 }
 
 .button.danger {
-    -fx-background-color: #C62828;
-    -fx-text-fill: white;
+    -fx-background-color: #FDECEC;
+    -fx-text-fill: #B3261E;
 }
 
 .button.danger:hover {
-    -fx-background-color: #8E0000;
+    -fx-background-color: #F8D7D7;
+}
+
+.button.btn-large {
+    -fx-font-size: 14px;
+    -fx-padding: 11 22 11 22;
 }
 
 .button.topbar-btn {
-    -fx-background-color: rgba(255, 255, 255, 0.18);
-    -fx-text-fill: white;
+    -fx-background-color: rgba(255, 255, 255, 0.14);
     -fx-border-color: rgba(255, 255, 255, 0.45);
-    -fx-border-radius: 7;
+    -fx-border-radius: 9;
+    -fx-text-fill: white;
 }
 
 .button.topbar-btn:hover {
-    -fx-background-color: rgba(255, 255, 255, 0.30);
+    -fx-background-color: rgba(255, 255, 255, 0.28);
 }
 
 /* ==================== CHAMPS DE SAISIE ==================== */
-.text-field, .password-field, .text-area {
+.text-field, .password-field {
     -fx-background-color: white;
-    -fx-border-color: #C8D4CD;
-    -fx-border-radius: 7;
-    -fx-background-radius: 7;
-    -fx-padding: 7 10;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: #CBD9D0;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12 8 12;
+    -fx-prompt-text-fill: #9AAAA0;
 }
 
-.combo-box, .date-picker {
+.text-area {
     -fx-background-color: white;
-    -fx-border-color: #C8D4CD;
-    -fx-border-radius: 7;
-    -fx-background-radius: 7;
-    -fx-padding: 2 4;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: #CBD9D0;
+    -fx-border-radius: 8;
 }
 
-.text-field:focused, .password-field:focused, .text-area:focused,
-.combo-box:focused, .date-picker:focused {
-    -fx-border-color: #2E7D32;
+.text-area .content {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+}
+
+.text-field:focused, .password-field:focused, .text-area:focused {
+    -fx-border-color: #399B70;
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(57, 155, 112, 0.25), 6, 0, 0, 0);
+}
+
+.combo-box-base {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-background-insets: 0;
+    -fx-border-color: #CBD9D0;
+    -fx-border-radius: 8;
+    -fx-padding: 2 4 2 4;
+}
+
+.combo-box-base:focused {
+    -fx-border-color: #399B70;
     -fx-border-width: 1.5;
 }
 
-/* ==================== ONGLETS (TABPANE) ÉPURÉS ==================== */
-.tab-pane .tab-header-area .tab-header-background {
-    -fx-background-color: white;
-    -fx-border-color: #E0E8E3;
-    -fx-border-width: 0 0 1 0;
+.combo-box-base .arrow-button {
+    -fx-background-color: transparent;
 }
 
-.tab-pane .tab {
+.combo-box-base .arrow {
+    -fx-background-color: #399B70;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #29352F;
     -fx-background-color: transparent;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-border-color: #CBD9D0;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(23, 77, 59, 0.18), 12, 0, 0, 4);
+}
+
+.combo-box-popup .list-cell {
+    -fx-padding: 8 12 8 12;
+    -fx-text-fill: #29352F;
+}
+
+.combo-box-popup .list-cell:filled:hover {
+    -fx-background-color: #E8F5ED;
+    -fx-text-fill: #174D3B;
+}
+
+.combo-box-popup .list-cell:filled:selected {
+    -fx-background-color: #CBEBD8;
+    -fx-text-fill: #174D3B;
+}
+
+/* ==================== ONGLETS PRINCIPAUX ==================== */
+.tab-pane {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+}
+
+.main-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: white;
+    -fx-border-color: transparent transparent #DCE8E0 transparent;
+}
+
+.main-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
     -fx-border-color: transparent;
     -fx-border-width: 0 0 3 0;
-    -fx-padding: 10 18;
+    -fx-padding: 9 22 9 22;
     -fx-cursor: hand;
 }
 
-.tab-pane .tab .tab-label {
-    -fx-text-fill: #54665B;
+.main-tabs > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #F1F8F3;
+}
+
+.main-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-border-color: transparent transparent #399B70 transparent;
+}
+
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: #5E7167;
     -fx-font-weight: bold;
+    -fx-font-size: 13px;
 }
 
-.tab-pane .tab:selected {
-    -fx-border-color: #2E7D32;
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: #174D3B;
 }
 
-.tab-pane .tab:selected .tab-label {
-    -fx-text-fill: #1B5E20;
+.tab-pane:focused > .tab-header-area > .headers-region > .tab:selected .focus-indicator {
+    -fx-border-color: transparent;
 }
 
-/* ==================== TABLEAUX (TABLEVIEW) ==================== */
+/* ==================== SOUS-ONGLETS (style pastille) ==================== */
+.sub-tabs > .tab-header-area {
+    -fx-padding: 8 16 4 16;
+}
+
+.sub-tabs > .tab-header-area > .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: #E4F2E9;
+    -fx-background-radius: 18;
+    -fx-background-insets: 0 6 0 0;
+    -fx-border-color: transparent;
+    -fx-padding: 5 16 5 16;
+    -fx-cursor: hand;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab:hover {
+    -fx-background-color: #D2E9DB;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: #399B70;
+}
+
+.sub-tabs > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: white;
+}
+
+/* ==================== TABLEAUX ==================== */
 .table-view {
     -fx-background-color: white;
-    -fx-border-color: #DCE5DF;
-    -fx-border-radius: 8;
-    -fx-background-radius: 8;
-    -fx-padding: 0;
+    -fx-background-radius: 10;
+    -fx-background-insets: 0;
+    -fx-border-color: #DCE8E0;
+    -fx-border-radius: 10;
+    -fx-padding: 1;
+    -fx-table-cell-border-color: transparent;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: #EDF4EF;
-    -fx-background-radius: 8 8 0 0;
+    -fx-background-color: #174D3B;
+    -fx-background-radius: 9 9 0 0;
 }
 
-.table-view .column-header {
+.table-view .column-header, .table-view .filler {
     -fx-background-color: transparent;
-    -fx-border-color: transparent #DCE5DF #DCE5DF transparent;
-    -fx-padding: 9 8;
+    -fx-size: 38;
+    -fx-border-color: transparent;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: #1B5E20;
+    -fx-text-fill: white;
     -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 0 8 0 8;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: #8A9A90;
 }
 
 .table-row-cell {
-    -fx-cell-size: 34px;
-    -fx-border-color: transparent transparent #F0F4F1 transparent;
+    -fx-background-color: white;
+    -fx-cell-size: 38;
+    -fx-border-color: transparent transparent #EEF3EF transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F8FBF8;
 }
 
 .table-row-cell:hover {
-    -fx-background-color: #E8F5E9;
+    -fx-background-color: #E8F5ED;
 }
 
 .table-row-cell:selected {
-    -fx-background-color: #C8E6C9;
+    -fx-background-color: #CBEBD8;
 }
 
-.table-row-cell:selected .text {
-    -fx-fill: #1B5E20;
+.table-cell {
+    -fx-padding: 0 10 0 10;
+    -fx-alignment: CENTER_LEFT;
+    -fx-text-fill: #29352F;
+}
+
+.table-row-cell:selected .table-cell {
+    -fx-text-fill: #174D3B;
+}
+
+/* ==================== LISTES ET BARRES DE DÉFILEMENT ==================== */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #B9D8C6;
+    -fx-background-radius: 6;
+    -fx-background-insets: 2;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #8FC4A8;
+}
+
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+
+/* ==================== CATALOGUE VISUEL DES RECOMPENSES ==================== */
+
+.reward-scroll,
+.reward-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+.reward-grid {
+    -fx-background-color: transparent;
+}
+
+.section-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #174D3B;
+}
+
+.reward-card {
+    -fx-background-color: white;
+    -fx-background-radius: 14;
+    -fx-border-color: #DCE8E0;
+    -fx-border-radius: 14;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(23,77,59,0.08),
+        10, 0, 0, 3
+    );
+    -fx-cursor: hand;
+}
+
+.reward-card:hover {
+    -fx-border-color: #8FC4A8;
+    -fx-effect: dropshadow(
+        gaussian,
+        rgba(23,77,59,0.16),
+        13, 0, 0, 4
+    );
+}
+
+.reward-card.reward-selected {
+    -fx-border-color: #399B70;
+    -fx-border-width: 2;
+    -fx-background-color: #F3FAF5;
+}
+
+.reward-card.reward-unavailable {
+    -fx-opacity: 0.58;
+    -fx-cursor: default;
+}
+
+.reward-image {
+    -fx-background-radius: 10;
+}
+
+.reward-placeholder {
+    -fx-min-width: 190px;
+    -fx-min-height: 145px;
+    -fx-alignment: center;
+    -fx-font-size: 58px;
+    -fx-background-color: #EAF4ED;
+    -fx-background-radius: 10;
+}
+
+.reward-name {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #174D3B;
+    -fx-text-alignment: center;
+}
+
+.reward-description {
+    -fx-font-size: 12px;
+    -fx-text-fill: #687A70;
+    -fx-text-alignment: center;
+}
+
+.reward-price {
+    -fx-font-size: 17px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #9A711A;
+    -fx-background-color: #FBEFD0;
+    -fx-background-radius: 16;
+    -fx-padding: 5 14 5 14;
+}
+
+.reward-stock {
+    -fx-font-size: 11px;
+    -fx-text-fill: #2E8660;
+    -fx-font-weight: bold;
+}
+
+.reward-out-of-stock {
+    -fx-font-size: 11px;
+    -fx-text-fill: #B3261E;
+    -fx-font-weight: bold;
 }
