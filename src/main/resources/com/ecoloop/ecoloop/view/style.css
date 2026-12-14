@@ -112,8 +112,8 @@
     -fx-padding: 2 4;
 }
 
-.text-field:focus, .password-field:focus, .text-area:focus,
-.combo-box:focus, .date-picker:focus {
+.text-field:focused, .password-field:focused, .text-area:focused,
+.combo-box:focused, .date-picker:focused {
     -fx-border-color: #2E7D32;
     -fx-border-width: 1.5;
 }
@@ -138,11 +138,11 @@
     -fx-font-weight: bold;
 }
 
-.tab-pane .tab::selection {
+.tab-pane .tab:selected {
     -fx-border-color: #2E7D32;
 }
 
-.tab-pane .tab::selection .tab-label {
+.tab-pane .tab:selected .tab-label {
     -fx-text-fill: #1B5E20;
 }
 
@@ -180,10 +180,10 @@
     -fx-background-color: #E8F5E9;
 }
 
-.table-row-cell::selection {
+.table-row-cell:selected {
     -fx-background-color: #C8E6C9;
 }
 
-.table-row-cell::selection .text {
+.table-row-cell:selected .text {
     -fx-fill: #1B5E20;
 }

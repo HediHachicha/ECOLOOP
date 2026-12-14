@@ -8,11 +8,11 @@
             fx:controller="com.ecoloop.ecoloop.controller.AdminController"
             prefWidth="1150" prefHeight="650">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #2E7D32; -fx-padding: 15;">
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="topbar">
             <Label text="ECOLOOP — Espace Administrateur"
-                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                   styleClass="topbar-titre"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Déconnexion" onAction="#handleDeconnexion"/>
+            <Button text="Déconnexion" onAction="#handleDeconnexion" styleClass="topbar-btn"/>
         </HBox>
     </top>
 
@@ -39,7 +39,7 @@
                     <TableView fx:id="tableUtilisateurs" VBox.vgrow="ALWAYS"/>
                     <HBox spacing="10">
                         <Button text="Activer / Désactiver" onAction="#handleToggleActifUtilisateur"/>
-                        <Button text="Supprimer" onAction="#handleSupprimerUtilisateur"/>
+                        <Button text="Supprimer" onAction="#handleSupprimerUtilisateur" styleClass="danger"/>
                     </HBox>
                 </VBox>
             </Tab>
@@ -55,7 +55,7 @@
                         <TextField fx:id="txtTauxEP" promptText="Taux EP / kg (ex: 10)"/>
                         <Button text="Ajouter catégorie" onAction="#handleAjouterCategorie"/>
                         <Button text="Modifier barème" onAction="#handleModifierBareme"/>
-                        <Button text="Supprimer" onAction="#handleSupprimerCategorie"/>
+                        <Button text="Supprimer" onAction="#handleSupprimerCategorie" styleClass="danger"/>
                     </HBox>
                     <TableView fx:id="tableCategories" VBox.vgrow="ALWAYS"/>
                 </VBox>
@@ -80,7 +80,7 @@
                         <Button text="Associer" onAction="#handleAssocierTypeAuPoint"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Button text="Activer / Désactiver" onAction="#handleToggleActifPoint"/>
-                        <Button text="Supprimer" onAction="#handleSupprimerPoint"/>
+                        <Button text="Supprimer" onAction="#handleSupprimerPoint" styleClass="danger"/>
                     </HBox>
                 </VBox>
             </Tab>
@@ -96,7 +96,7 @@
                         <TextField fx:id="txtStockRecompense" promptText="Stock"/>
                         <Button text="Ajouter" onAction="#handleAjouterRecompense"/>
                         <Button text="Mettre à jour stock" onAction="#handleMajStock"/>
-                        <Button text="Supprimer" onAction="#handleSupprimerRecompense"/>
+                        <Button text="Supprimer" onAction="#handleSupprimerRecompense" styleClass="danger"/>
                     </HBox>
                     <TableView fx:id="tableRecompenses" VBox.vgrow="ALWAYS"/>
                 </VBox>
@@ -107,11 +107,25 @@
                 <VBox spacing="12">
                     <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
                     <Label text="Tableau de bord statistique" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
-                    <Label fx:id="lblStatUtilisateurs" text="Total utilisateurs : 0"/>
-                    <Label fx:id="lblStatPointsEtTypes" text="Points de collecte actifs : 0 | Catégories : 0"/>
-                    <Label fx:id="lblStatSignalements" text="Signalements résolus : 0"/>
-                    <Label fx:id="lblStatDepots" text="Dépôts validés : 0"/>
-                    <Label fx:id="lblStatEP" text="Eco Points distribués : 0"/>
+                    <FlowPane hgap="14" vgap="14">
+                        <VBox styleClass="stat-card">
+                            <Label fx:id="lblStatUtilisateurs" text="Total utilisateurs : 0"/>
+                        </VBox>
+                        <VBox styleClass="stat-card">
+                            <Label fx:id="lblStatPointsEtTypes" text="Points de collecte actifs : 0 | Catégories : 0"/>
+                        </VBox>
+                    </FlowPane>
+                    <FlowPane hgap="14" vgap="14">
+                        <VBox styleClass="stat-card">
+                            <Label fx:id="lblStatSignalements" text="Signalements résolus : 0"/>
+                        </VBox>
+                        <VBox styleClass="stat-card">
+                            <Label fx:id="lblStatDepots" text="Dépôts validés : 0"/>
+                        </VBox>
+                        <VBox styleClass="stat-card">
+                            <Label fx:id="lblStatEP" text="Eco Points distribués : 0"/>
+                        </VBox>
+                    </FlowPane>
                     <Button text="Actualiser les statistiques" onAction="#handleActualiserStats"/>
                 </VBox>
             </Tab>

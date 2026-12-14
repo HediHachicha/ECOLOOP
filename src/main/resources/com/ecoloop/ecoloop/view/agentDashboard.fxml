@@ -7,11 +7,11 @@
             fx:controller="com.ecoloop.ecoloop.controller.AgentDashboardController"
             prefWidth="1000.0" prefHeight="700.0">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15" style="-fx-background-color: #2E7D32; -fx-padding: 15;">
+        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="topbar">
             <Label text="ECOLOOP — Espace Agent municipal"
-                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+                   styleClass="topbar-titre"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Button text="Déconnexion" onAction="#handleDeconnexion"/>
+            <Button text="Déconnexion" onAction="#handleDeconnexion" styleClass="topbar-btn"/>
         </HBox>
     </top>
     <center>

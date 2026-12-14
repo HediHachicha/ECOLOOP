@@ -48,7 +48,7 @@
                   <HBox spacing="10.0" alignment="CENTER_LEFT">
                      <children>
                         <TextField fx:id="tfCommentaire" promptText="Commentaire de clôture" HBox.hgrow="ALWAYS" />
-                        <Button text="Clôturer" onAction="#onCloturer" />
+                        <Button text="Clôturer" onAction="#onCloturer" styleClass="danger"/>
                      </children>
                   </HBox>
                   <Label fx:id="lblMessage" />

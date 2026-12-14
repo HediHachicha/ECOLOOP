@@ -52,7 +52,7 @@
                               <Label text="Poids (kg) :" />
                               <TextField fx:id="tfPoids" promptText="ex. 2.5" prefWidth="100.0" />
                               <Button text="Ajouter la ligne" onAction="#onAjouterLigne" />
-                              <Button text="Supprimer la ligne" onAction="#onSupprimerLigne" />
+                              <Button text="Supprimer la ligne" onAction="#onSupprimerLigne" styleClass="danger"/>
                            </children>
                         </HBox>
                         <TableView fx:id="tvLignes" prefHeight="260.0">
@@ -69,7 +69,7 @@
                         <HBox spacing="10.0">
                            <children>
                               <Button text="Valider le dépôt" onAction="#onValiderDepot" defaultButton="true" />
-                              <Button text="Annuler" onAction="#onAnnuler" />
+                              <Button text="Annuler" onAction="#onAnnuler" styleClass="danger"/>
                            </children>
                         </HBox>
                         <Label fx:id="lblMessage" text="" wrapText="true" />

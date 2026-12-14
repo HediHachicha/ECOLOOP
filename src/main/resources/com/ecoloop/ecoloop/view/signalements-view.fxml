@@ -61,7 +61,7 @@
                         <HBox spacing="10.0">
                            <children>
                               <Button text="Envoyer le signalement" onAction="#onEnvoyer" />
-                              <Button text="Effacer" onAction="#onEffacer" />
+                              <Button text="Effacer" onAction="#onEffacer" styleClass="danger"/>
                            </children>
                         </HBox>
                         <Label fx:id="lblMessage" text="" wrapText="true" />
