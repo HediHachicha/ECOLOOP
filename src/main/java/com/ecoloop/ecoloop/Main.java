@@ -4,6 +4,7 @@ package com.ecoloop.ecoloop;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -32,6 +33,11 @@ public class Main extends Application {
         primaryStage.setTitle(
                 "ECOLOOP - Gestion intelligente de déchets"
         );
+
+        URL iconUrl = Main.class.getResource("images/logo/ecoloop-app-icon.png");
+        if (iconUrl != null) {
+            primaryStage.getIcons().add(new Image(iconUrl.toExternalForm()));
+        }
 
         // Vérification de l'image
         URL image = Main.class.getResource(IMAGE_WELCOME);
