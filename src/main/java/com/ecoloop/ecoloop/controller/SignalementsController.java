@@ -54,7 +54,7 @@ public class SignalementsController {
         if (u instanceof Citoyen) {
             citoyen = (Citoyen) u;
         } else {
-            afficherMessage("Connectez-vous en tant que citoyen pour créer un signalement.", false);
+            afficherMessage("Connectez-vous en tant que citoyen pour créer un signalement.", true);
         }
 
         // Catégories : à ajuster selon DepotService (voir remarque)
@@ -81,11 +81,11 @@ public class SignalementsController {
         try {
             Signalement s = signalementService.creerSignalement(citoyen, cbCategorie.getValue(),
                     tfLocalisation.getText(), taDescription.getText(), cheminPhoto);
-            afficherMessage("Signalement n°" + s.getId() + " envoyé. Les agents ont été notifiés.", true);
+            afficherMessage("Signalement n°" + s.getId() + " envoyé. Les agents ont été notifiés.", false);
             onEffacerChamps();
             actualiserTableau();
         } catch (IllegalArgumentException e) {
-            afficherMessage(e.getMessage(), false);
+            afficherMessage(e.getMessage(), true);
         }
     }
 
@@ -106,7 +106,7 @@ public class SignalementsController {
         try {
             Main.changerVue("view/connexion-view.fxml");
         } catch (IOException e) {
-            afficherMessage("Impossible de revenir à l'écran de connexion.", false);
+            afficherMessage("Impossible de revenir à l'écran de connexion.", true);
         }
     }
 
@@ -124,8 +124,9 @@ public class SignalementsController {
         }
     }
 
-    private void afficherMessage(String message, boolean succes) {
-        lblMessage.setStyle(succes ? "-fx-text-fill: green;" : "-fx-text-fill: red;");
+    /** erreur = true : message rouge ; erreur = false : message vert. */
+    private void afficherMessage(String message, boolean erreur) {
+        lblMessage.setStyle(erreur ? "-fx-text-fill: red;" : "-fx-text-fill: green;");
         lblMessage.setText(message);
     }
 }

@@ -1,21 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.ecoloop.ecoloop.controller.AgentDashboardController"
+            stylesheets="@style.css" styleClass="app-root"
             prefWidth="1000.0" prefHeight="700.0">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="topbar">
-            <Label text="ECOLOOP — Espace Agent municipal"
-                   styleClass="topbar-titre"/>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <ImageView fitWidth="38.0" fitHeight="38.0" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo/ecoloop-app-icon.png"/>
+                </image>
+            </ImageView>
+            <VBox spacing="0">
+                <Label text="ECOLOOP" styleClass="topbar-brand"/>
+                <Label text="Espace Agent municipal" styleClass="topbar-sub"/>
+            </VBox>
             <Region HBox.hgrow="ALWAYS"/>
+            <ImageView fitWidth="36.0" fitHeight="36.0" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/avatars/avatar-agent.png"/>
+                </image>
+            </ImageView>
+            <Label text="Agent municipal" styleClass="topbar-role"/>
+            <Button text="🔔 Notifications" onAction="#handleNotifications" styleClass="topbar-btn"/>
             <Button text="Déconnexion" onAction="#handleDeconnexion" styleClass="topbar-btn"/>
         </HBox>
     </top>
     <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE">
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
             <Tab text="Interventions">
                 <fx:include source="intervention-view.fxml"/>
             </Tab>

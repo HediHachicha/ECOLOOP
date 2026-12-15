@@ -37,7 +37,7 @@ public class AdminController {
     @FXML private ComboBox<TypeDechet> cbTypePourPoint;
     @FXML private TableView<PointCollecte> tablePointsCollecte;
 
-    // Onglet Récompenses (en attente de Recompense.java)
+    // Onglet Récompenses
     @FXML private TextField txtNomRecompense, txtDescRecompense, txtCoutEP, txtStockRecompense;
     @FXML private TableView<Recompense> tableRecompenses;
 
@@ -355,6 +355,7 @@ public class AdminController {
         txtNomCategorie.clear();
         txtTauxEP.clear();
         rafraichirCategories();
+        rafraichirPointsCollecte();
         handleActualiserStats();
     }
 
@@ -482,7 +483,9 @@ public class AdminController {
         adminService.ajouterRecompense(txtNomRecompense.getText(), txtDescRecompense.getText(), cout, stock);
         viderFormulaireRecompense();
         rafraichirRecompenses();
-    }    @FXML
+    }
+
+    @FXML
     private void handleMajStock() {
         Recompense selectionnee = tableRecompenses.getSelectionModel().getSelectedItem();
         if (selectionnee == null) {
@@ -504,7 +507,9 @@ public class AdminController {
             return;
         }
         rafraichirRecompenses();
-    }    @FXML
+    }
+
+    @FXML
     private void handleSupprimerRecompense() {
         Recompense selectionnee = tableRecompenses.getSelectionModel().getSelectedItem();
         if (selectionnee == null) {

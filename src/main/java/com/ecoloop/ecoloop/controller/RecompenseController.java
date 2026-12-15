@@ -41,8 +41,10 @@ public class RecompenseController {
     static {
         IMAGES.put("Sac réutilisable ECOLOOP", "sac-reutilisable.png");
         IMAGES.put("Gourde inox", "gourde-reutilisable.png");
-        IMAGES.put("Bon d'achat 10 DT", "");
-        IMAGES.put("Plante en pot", "");
+        IMAGES.put("Sacs poubelle biodégradables", "sacs-poubelle-biodegradables.png");
+        IMAGES.put("Liquide vaisselle écologique", "liquide-vaisselle.png");
+        IMAGES.put("Lessive écologique", "lessive-ecologique.png");
+        IMAGES.put("Kit de nettoyage écologique", "kit-nettoyage-ecologique.png");
     }
 
     @FXML private Label lblSolde;
@@ -213,10 +215,7 @@ public class RecompenseController {
                 carte.getChildren().add(photo);
             }
         } else {
-            Label illustration = new Label(
-                    recompense.getNom().startsWith("Bon")
-                            ? "🎟" : "🌱"
-            );
+            Label illustration = new Label("🎁");
 
             illustration.getStyleClass()
                     .add("reward-placeholder");

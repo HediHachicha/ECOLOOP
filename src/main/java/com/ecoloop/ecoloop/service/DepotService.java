@@ -15,7 +15,7 @@ import java.util.List;
  * contrôle de conformité (Verifiable) et sécurité anti-doublon (dejaCredite).
  *
  * Les listes de points de collecte et de types de déchets peuvent être PARTAGÉES
- * avec AdminService (Hedi) : on passe les mêmes listes aux deux constructeurs.
+ * avec AdminService : on passe les mêmes listes aux deux constructeurs.
  */
 public class DepotService {
 

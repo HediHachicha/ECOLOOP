@@ -20,8 +20,8 @@ public class TestRecompenses {
         RecompenseService service = new RecompenseService();
         Citoyen citoyen = new Citoyen(1, "Ben Salah", "Amine", "amine@mail.tn", "1234",
                 "20111222", "Rue du Lac", "Lac");
-        Recompense sac = service.getCatalogue().get(0);       // 50 EP
-        Recompense bon = service.getCatalogue().get(2);       // 200 EP
+        Recompense sac = service.ajouterRecompense("Sac test", "test", 50, 20);    // 50 EP
+        Recompense bon = service.ajouterRecompense("Bon test", "test", 200, 5);    // 200 EP
 
         // Portefeuille
         PortefeuilleEP p = citoyen.getPortefeuille();

@@ -2,43 +2,61 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.ecoloop.ecoloop.controller.AdminController"
-            prefWidth="1150" prefHeight="650">
+            stylesheets="@style.css" styleClass="app-root"
+            prefWidth="1150" prefHeight="680">
     <top>
-        <HBox alignment="CENTER_LEFT" spacing="15" styleClass="topbar">
-            <Label text="ECOLOOP — Espace Administrateur"
-                   styleClass="topbar-titre"/>
+        <HBox alignment="CENTER_LEFT" spacing="12" styleClass="topbar">
+            <ImageView fitWidth="38.0" fitHeight="38.0" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo/ecoloop-app-icon.png"/>
+                </image>
+            </ImageView>
+            <VBox spacing="0">
+                <Label text="ECOLOOP" styleClass="topbar-brand"/>
+                <Label text="Espace Administrateur" styleClass="topbar-sub"/>
+            </VBox>
             <Region HBox.hgrow="ALWAYS"/>
+            <ImageView fitWidth="36.0" fitHeight="36.0" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/avatars/avatar-administrateur.png"/>
+                </image>
+            </ImageView>
+            <Label text="Administrateur" styleClass="topbar-role"/>
             <Button text="Déconnexion" onAction="#handleDeconnexion" styleClass="topbar-btn"/>
         </HBox>
     </top>
 
     <center>
-        <TabPane tabClosingPolicy="UNAVAILABLE">
+        <TabPane tabClosingPolicy="UNAVAILABLE" styleClass="main-tabs">
+
             <!-- Onglet 1 : Utilisateurs -->
             <Tab text="Utilisateurs">
-                <VBox spacing="10">
-                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-                    <Label text="Ajouter un Agent Municipal" style="-fx-font-weight: bold;"/>
-                    <HBox spacing="8">
-                        <TextField fx:id="txtNomAgent" promptText="Nom"/>
-                        <TextField fx:id="txtPrenomAgent" promptText="Prénom"/>
-                        <TextField fx:id="txtEmailAgent" promptText="Email"/>
-                        <PasswordField fx:id="txtMdpAgent" promptText="Mot de passe"/>
-                    </HBox>
-                    <HBox spacing="8">
-                        <TextField fx:id="txtTelephoneAgent" promptText="Téléphone"/>
-                        <TextField fx:id="txtMatriculeAgent" promptText="Matricule"/>
-                        <TextField fx:id="txtDepartementAgent" promptText="Département"/>
-                        <TextField fx:id="txtZoneAgent" promptText="Zone d'affectation"/>
-                        <Button text="Ajouter" onAction="#handleAjouterAgent"/>
-                    </HBox>
+                <VBox spacing="14">
+                    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+                    <VBox spacing="10" styleClass="card">
+                        <Label text="Ajouter un Agent Municipal" styleClass="section-title"/>
+                        <HBox spacing="10">
+                            <TextField fx:id="txtNomAgent" promptText="Nom" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtPrenomAgent" promptText="Prénom" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtEmailAgent" promptText="Email" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <PasswordField fx:id="txtMdpAgent" promptText="Mot de passe" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                        </HBox>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtTelephoneAgent" promptText="Téléphone" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtMatriculeAgent" promptText="Matricule" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtDepartementAgent" promptText="Département" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtZoneAgent" promptText="Zone d'affectation" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button text="Ajouter" onAction="#handleAjouterAgent"/>
+                        </HBox>
+                    </VBox>
                     <TableView fx:id="tableUtilisateurs" VBox.vgrow="ALWAYS"/>
                     <HBox spacing="10">
-                        <Button text="Activer / Désactiver" onAction="#handleToggleActifUtilisateur"/>
+                        <Button text="Activer / Désactiver" onAction="#handleToggleActifUtilisateur" styleClass="secondaire"/>
                         <Button text="Supprimer" onAction="#handleSupprimerUtilisateur" styleClass="danger"/>
                     </HBox>
                 </VBox>
@@ -46,87 +64,114 @@
 
             <!-- Onglet 2 : Catégories & Barèmes EP -->
             <Tab text="Catégories &amp; Barèmes EP">
-                <VBox spacing="10">
-                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-                    <Label text="Gérer les catégories de déchets et leur taux de conversion en Eco Points"
-                           style="-fx-font-weight: bold;"/>
-                    <HBox spacing="10">
-                        <TextField fx:id="txtNomCategorie" promptText="Nom catégorie (ex: Plastique)"/>
-                        <TextField fx:id="txtTauxEP" promptText="Taux EP / kg (ex: 10)"/>
-                        <Button text="Ajouter catégorie" onAction="#handleAjouterCategorie"/>
-                        <Button text="Modifier barème" onAction="#handleModifierBareme"/>
-                        <Button text="Supprimer" onAction="#handleSupprimerCategorie" styleClass="danger"/>
-                    </HBox>
+                <VBox spacing="14">
+                    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+                    <VBox spacing="10" styleClass="card">
+                        <Label text="Gérer les catégories de déchets et leur taux de conversion en Eco Points"
+                               styleClass="section-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtNomCategorie" promptText="Nom catégorie (ex: Plastique)" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtTauxEP" promptText="Taux EP / kg (ex: 10)" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button text="Ajouter catégorie" onAction="#handleAjouterCategorie"/>
+                            <Button text="Modifier barème" onAction="#handleModifierBareme" styleClass="secondaire"/>
+                            <Button text="Supprimer" onAction="#handleSupprimerCategorie" styleClass="danger"/>
+                        </HBox>
+                    </VBox>
                     <TableView fx:id="tableCategories" VBox.vgrow="ALWAYS"/>
                 </VBox>
             </Tab>
 
             <!-- Onglet 3 : Points de collecte -->
             <Tab text="Points de collecte">
-                <VBox spacing="10">
-                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-                    <Label text="Ajouter ou modifier un point de collecte" style="-fx-font-weight: bold;"/>
-                    <HBox spacing="8">
-                        <TextField fx:id="txtNomPoint" promptText="Nom du point"/>
-                        <TextField fx:id="txtAdressePoint" promptText="Adresse"/>
-                        <TextField fx:id="txtVillePoint" promptText="Ville"/>
-                        <Button text="Ajouter" onAction="#handleAjouterPoint"/>
-                        <Button text="Modifier sélection" onAction="#handleModifierPoint"/>
-                    </HBox>
+                <VBox spacing="14">
+                    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+                    <VBox spacing="10" styleClass="card">
+                        <Label text="Ajouter ou modifier un point de collecte" styleClass="section-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtNomPoint" promptText="Nom du point" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtAdressePoint" promptText="Adresse" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtVillePoint" promptText="Ville" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <Button text="Ajouter" onAction="#handleAjouterPoint"/>
+                            <Button text="Modifier sélection" onAction="#handleModifierPoint" styleClass="secondaire"/>
+                        </HBox>
+                    </VBox>
                     <TableView fx:id="tablePointsCollecte" VBox.vgrow="ALWAYS"/>
                     <HBox spacing="10" alignment="CENTER_LEFT">
-                        <Label text="Associer un type au point sélectionné :"/>
+                        <Label text="Associer un type au point sélectionné :" styleClass="field-label"/>
                         <ComboBox fx:id="cbTypePourPoint" promptText="Choisir un type"/>
                         <Button text="Associer" onAction="#handleAssocierTypeAuPoint"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="Activer / Désactiver" onAction="#handleToggleActifPoint"/>
+                        <Button text="Activer / Désactiver" onAction="#handleToggleActifPoint" styleClass="secondaire"/>
                         <Button text="Supprimer" onAction="#handleSupprimerPoint" styleClass="danger"/>
                     </HBox>
                 </VBox>
             </Tab>
 
-            <!-- Onglet 4 : Récompenses (en attente de Recompense.java) -->
+            <!-- Onglet 4 : Catalogue Récompenses -->
             <Tab text="Catalogue Récompenses">
-                <VBox spacing="10">
-                    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
-                    <HBox spacing="10">
-                        <TextField fx:id="txtNomRecompense" promptText="Nom produit"/>
-                        <TextField fx:id="txtDescRecompense" promptText="Description"/>
-                        <TextField fx:id="txtCoutEP" promptText="Coût (EP)"/>
-                        <TextField fx:id="txtStockRecompense" promptText="Stock"/>
-                        <Button text="Ajouter" onAction="#handleAjouterRecompense"/>
-                        <Button text="Mettre à jour stock" onAction="#handleMajStock"/>
-                        <Button text="Supprimer" onAction="#handleSupprimerRecompense" styleClass="danger"/>
-                    </HBox>
+                <VBox spacing="14">
+                    <padding><Insets top="18" right="22" bottom="18" left="22"/></padding>
+                    <VBox spacing="10" styleClass="card">
+                        <Label text="Ajouter une récompense au catalogue" styleClass="section-title"/>
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtNomRecompense" promptText="Nom produit" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtDescRecompense" promptText="Description" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+                            <TextField fx:id="txtCoutEP" promptText="Coût (EP)" prefWidth="110.0"/>
+                            <TextField fx:id="txtStockRecompense" promptText="Stock" prefWidth="90.0"/>
+                        </HBox>
+                        <HBox spacing="10">
+                            <Button text="Ajouter" onAction="#handleAjouterRecompense"/>
+                            <Button text="Mettre à jour stock" onAction="#handleMajStock" styleClass="secondaire"/>
+                            <Button text="Supprimer" onAction="#handleSupprimerRecompense" styleClass="danger"/>
+                        </HBox>
+                    </VBox>
                     <TableView fx:id="tableRecompenses" VBox.vgrow="ALWAYS"/>
                 </VBox>
             </Tab>
 
             <!-- Onglet 5 : Statistiques -->
             <Tab text="Statistiques">
-                <VBox spacing="12">
-                    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
-                    <Label text="Tableau de bord statistique" style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
-                    <FlowPane hgap="14" vgap="14">
-                        <VBox styleClass="stat-card">
-                            <Label fx:id="lblStatUtilisateurs" text="Total utilisateurs : 0"/>
+                <VBox spacing="18">
+                    <padding><Insets top="22" right="26" bottom="22" left="26"/></padding>
+
+                    <HBox alignment="CENTER_LEFT" spacing="24" styleClass="card">
+                        <VBox spacing="8" HBox.hgrow="ALWAYS">
+                            <Label text="Tableau de bord statistique" styleClass="page-title"/>
+                            <Label text="Suivez l'activité de la plateforme : utilisateurs, points de collecte, signalements et dépôts."
+                                   styleClass="page-subtitle" wrapText="true"/>
+                            <HBox>
+                                <Button text="Actualiser les statistiques" onAction="#handleActualiserStats"/>
+                            </HBox>
                         </VBox>
-                        <VBox styleClass="stat-card">
-                            <Label fx:id="lblStatPointsEtTypes" text="Points de collecte actifs : 0 | Catégories : 0"/>
+                        <ImageView fitWidth="300.0" preserveRatio="true" smooth="true">
+                            <image>
+                                <Image url="@../images/illustrations/collection-truck.png"/>
+                            </image>
+                        </ImageView>
+                    </HBox>
+
+                    <FlowPane hgap="18" vgap="18">
+                        <VBox spacing="4" styleClass="stat-card" prefWidth="480.0">
+                            <Label text="Utilisateurs" styleClass="stat-caption"/>
+                            <Label fx:id="lblStatUtilisateurs" text="Total utilisateurs : 0" styleClass="stat-value" wrapText="true"/>
+                        </VBox>
+                        <VBox spacing="4" styleClass="stat-card" prefWidth="480.0">
+                            <Label text="Points de collecte et catégories" styleClass="stat-caption"/>
+                            <Label fx:id="lblStatPointsEtTypes" text="Points de collecte actifs : 0 | Catégories : 0" styleClass="stat-value" wrapText="true"/>
+                        </VBox>
+                        <VBox spacing="4" styleClass="stat-card" prefWidth="480.0">
+                            <Label text="Signalements" styleClass="stat-caption"/>
+                            <Label fx:id="lblStatSignalements" text="Signalements résolus : 0" styleClass="stat-value" wrapText="true"/>
+                        </VBox>
+                        <VBox spacing="4" styleClass="stat-card" prefWidth="480.0">
+                            <Label text="Dépôts" styleClass="stat-caption"/>
+                            <Label fx:id="lblStatDepots" text="Dépôts validés : 0" styleClass="stat-value" wrapText="true"/>
+                        </VBox>
+                        <VBox spacing="4" styleClass="stat-card, gold" prefWidth="480.0">
+                            <Label text="Eco Points" styleClass="stat-caption"/>
+                            <Label fx:id="lblStatEP" text="Eco Points distribués : 0" styleClass="stat-value" wrapText="true"/>
                         </VBox>
                     </FlowPane>
-                    <FlowPane hgap="14" vgap="14">
-                        <VBox styleClass="stat-card">
-                            <Label fx:id="lblStatSignalements" text="Signalements résolus : 0"/>
-                        </VBox>
-                        <VBox styleClass="stat-card">
-                            <Label fx:id="lblStatDepots" text="Dépôts validés : 0"/>
-                        </VBox>
-                        <VBox styleClass="stat-card">
-                            <Label fx:id="lblStatEP" text="Eco Points distribués : 0"/>
-                        </VBox>
-                    </FlowPane>
-                    <Button text="Actualiser les statistiques" onAction="#handleActualiserStats"/>
                 </VBox>
             </Tab>
         </TabPane>
