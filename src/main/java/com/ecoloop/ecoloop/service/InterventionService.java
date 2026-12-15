@@ -78,6 +78,27 @@ public class InterventionService {
         return EP_PAR_INTERVENTION;
     }
 
+    /** Rejette un signalement qui n'est pas encore pris en charge. */
+    public void rejeter(Signalement s) {
+        if (s == null) {
+            throw new IllegalArgumentException("Sélectionnez un signalement.");
+        }
+        if (!Signalement.EN_ATTENTE.equals(s.getStatut())) {
+            throw new IllegalArgumentException("Seul un signalement en attente peut être rejeté.");
+        }
+        signalementService.changerStatut(s.getId(), Signalement.REJETE);
+    }
+
+    /** Annule l'intervention active : le signalement redevient EN_ATTENTE. */
+    public void annuler(Signalement s) {
+        Intervention i = trouverActive(s);
+        if (i == null) {
+            throw new IllegalArgumentException("Ce signalement n'a pas d'intervention à annuler.");
+        }
+        i.annuler();
+        signalementService.changerStatut(s.getId(), Signalement.EN_ATTENTE);
+    }
+
     /** Intervention en cours de traitement (PLANIFIEE ou EN_COURS) d'un signalement, sinon null. */
     public Intervention trouverActive(Signalement s) {
         for (int k = interventions.size() - 1; k >= 0; k--) {

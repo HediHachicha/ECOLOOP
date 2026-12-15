@@ -100,10 +100,10 @@ public class AdminService {
     }
 
     public TypeDechet ajouterTypeDechet(String nom, double tauxEpParKg) {
-        if (nom == null || tauxEpParKg <= 0) {
+        if (nom == null || nom.isBlank() || tauxEpParKg <= 0) {
             return null;
         }
-        String nomNettoye = nom;
+        String nomNettoye = nom.trim();
         for (TypeDechet t : typesDechet) {
             if (t.getNom().equalsIgnoreCase(nomNettoye)) {
                 return null; // Évite les doublons de catégorie
@@ -123,6 +123,10 @@ public class AdminService {
     }
 
     public boolean supprimerTypeDechet(int idType) {
+        // On retire aussi le type des points de collecte qui l'acceptaient
+        for (PointCollecte p : pointsCollecte) {
+            p.retirerTypeAccepte(idType);
+        }
         return typesDechet.removeIf(t -> t.getId() == idType);
     }
 
@@ -133,11 +137,12 @@ public class AdminService {
     }
 
     public PointCollecte ajouterPointCollecte(String nom, String adresse, String ville) {
-        if (nom == null || adresse == null || ville == null) {
+        if (nom == null || adresse == null || ville == null
+                || nom.isBlank() || adresse.isBlank() || ville.isBlank()) {
             return null;
         }
         PointCollecte point = new PointCollecte(
-                prochainIdPoint++, nom, adresse, ville, true);
+                prochainIdPoint++, nom.trim(), adresse.trim(), ville.trim(), true);
         // Par défaut, un nouveau point accepte tous les types existants (modifiable ensuite)
         for (TypeDechet t : typesDechet) {
             point.ajouterTypeAccepte(t);
@@ -147,12 +152,13 @@ public class AdminService {
     }
 
     public boolean modifierPointCollecte(PointCollecte point, String nom, String adresse, String ville) {
-        if (point == null || nom == null || adresse == null || ville == null) {
+        if (point == null || nom == null || adresse == null || ville == null
+                || nom.isBlank() || adresse.isBlank() || ville.isBlank()) {
             return false;
         }
-        point.setNom(nom);
-        point.setAdresse(adresse);
-        point.setVille(ville);
+        point.setNom(nom.trim());
+        point.setAdresse(adresse.trim());
+        point.setVille(ville.trim());
         return true;
     }
 

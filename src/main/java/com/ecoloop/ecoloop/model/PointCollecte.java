@@ -57,6 +57,11 @@ public class PointCollecte {
         return sb.toString();
     }
 
+    /** Retire un type de déchet de la liste des types acceptés. */
+    public void retirerTypeAccepte(int idType) {
+        typesAcceptes.removeIf(t -> t.getId() == idType);
+    }
+
     public List<TypeDechet> getTypesAcceptes() { return new ArrayList<>(typesAcceptes); }
 
     public int getId() { return id; }

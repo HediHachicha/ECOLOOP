@@ -22,8 +22,10 @@ public class RecompenseService {
     static {
         ajouterRecompenseInterne("Sac réutilisable ECOLOOP", "Sac en coton bio.", 50, 20);
         ajouterRecompenseInterne("Gourde inox", "Gourde isotherme 500 ml.", 120, 10);
-        ajouterRecompenseInterne("Bon d'achat 10 DT", "Bon valable chez nos partenaires.", 200, 5);
-        ajouterRecompenseInterne("Plante en pot", "Plante d'intérieur.", 80, 8);
+        ajouterRecompenseInterne("Sacs poubelle biodégradables", "Rouleau de sacs compostables.", 60, 15);
+        ajouterRecompenseInterne("Liquide vaisselle écologique", "Flacon 500 ml, formule naturelle.", 70, 12);
+        ajouterRecompenseInterne("Lessive écologique", "Lessive liquide sans produits nocifs.", 90, 10);
+        ajouterRecompenseInterne("Kit de nettoyage écologique", "Kit complet pour la maison.", 150, 6);
     }
 
     private static Recompense ajouterRecompenseInterne(String nom, String description, int cout, int stock) {

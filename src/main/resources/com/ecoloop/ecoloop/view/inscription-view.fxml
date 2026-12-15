@@ -1,97 +1,100 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Hyperlink?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.layout.ColumnConstraints?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
 
-<StackPane xmlns="http://javafx.com/javafx/17"
-           xmlns:fx="http://javafx.com/fxml/1"
-           fx:controller="com.ecoloop.ecoloop.controller.InscriptionController"
-           prefWidth="900.0" prefHeight="680.0"
-           style="-fx-background-color: #F0F5F1;">
+<HBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.ecoloop.ecoloop.controller.InscriptionController"
+      stylesheets="@style.css" styleClass="auth-root"
+      prefWidth="1000.0" prefHeight="700.0">
 
-    <VBox alignment="CENTER" maxWidth="540.0" spacing="14.0"
-          style="-fx-background-color: #FFFFFF; -fx-background-radius: 12; -fx-border-color: #DCE7DF; -fx-border-radius: 12; -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 12, 0, 0, 4);">
-        <padding>
-            <Insets top="26.0" right="34.0" bottom="26.0" left="34.0"/>
-        </padding>
-
-        <VBox alignment="CENTER" spacing="2.0">
-            <Label text="Inscription Citoyenne"
-                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #2E7D32;"/>
-            <Label text="Rejoignez ECOLOOP et gagnez des Eco Points en recyclant"
-                   style="-fx-font-size: 12px; -fx-text-fill: #607D8B;"/>
-        </VBox>
-
-        <Separator/>
-
-        <GridPane hgap="14.0" vgap="10.0">
-            <columnConstraints>
-                <ColumnConstraints percentWidth="50.0"/>
-                <ColumnConstraints percentWidth="50.0"/>
-            </columnConstraints>
-
-            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
-                <Label text="Prénom *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <TextField fx:id="prenomField" promptText="Votre prénom" style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
-                <Label text="Nom *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <TextField fx:id="nomField" promptText="Votre nom" style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
-                <Label text="Adresse email *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <TextField fx:id="emailField" promptText="exemple@ecoloop.tn" style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                <Label text="Téléphone *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <TextField fx:id="telephoneField" promptText="Ex: 20123456" style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
-                <Label text="Adresse *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <TextField fx:id="adresseField" promptText="Rue, numéro..." style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                <Label text="Quartier *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <TextField fx:id="quartierField" promptText="Ex: Ariana Centre" style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
-                <Label text="Mot de passe *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <PasswordField fx:id="motDePasseField" promptText="Min. 6 caractères" style="-fx-pref-height: 35px;"/>
-            </VBox>
-
-            <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                <Label text="Confirmer le mot de passe *" style="-fx-font-weight: bold; -fx-text-fill: #37474F;"/>
-                <PasswordField fx:id="confirmationField" promptText="Répétez le mot de passe" style="-fx-pref-height: 35px;"/>
-            </VBox>
-        </GridPane>
-
-        <Label fx:id="messageLabel" wrapText="true" managed="false" visible="false"
-               style="-fx-padding: 8 12; -fx-background-radius: 6; -fx-font-size: 12px;"/>
-
-        <Button text="Créer mon compte citoyen" maxWidth="Infinity"
-                onAction="#handleInscription"
-                style="-fx-background-color: #2E7D32; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-pref-height: 40px; -fx-background-radius: 6; -fx-cursor: hand;"/>
-
-        <HBox alignment="CENTER" spacing="4.0">
-            <Label text="Vous avez déjà un compte ?" style="-fx-text-fill: #546E7A;"/>
-            <Hyperlink text="Retour à la connexion" onAction="#handleRetourConnexion"
-                       style="-fx-text-fill: #2E7D32; -fx-font-weight: bold;"/>
-        </HBox>
+    <!-- ========== Colonne gauche : illustration ========== -->
+    <VBox alignment="CENTER" spacing="22.0" prefWidth="360.0" minWidth="360.0" styleClass="auth-hero">
+        <ImageView fitWidth="290.0" preserveRatio="true" smooth="true">
+            <image>
+                <Image url="@../images/illustrations/planet-recycling.png"/>
+            </image>
+        </ImageView>
+        <Label text="Rejoignez ECOLOOP" styleClass="hero-title"/>
+        <Label text="Créez votre compte citoyen, recyclez et cumulez des Eco Points à chaque dépôt."
+               styleClass="hero-text" wrapText="true" maxWidth="280.0" textAlignment="CENTER"/>
     </VBox>
-</StackPane>
+
+    <!-- ========== Colonne droite : formulaire ========== -->
+    <StackPane HBox.hgrow="ALWAYS">
+        <VBox alignment="CENTER" maxWidth="560.0" spacing="14.0" styleClass="auth-card" StackPane.alignment="CENTER">
+
+            <ImageView fitWidth="120.0" preserveRatio="true" smooth="true">
+                <image>
+                    <Image url="@../images/logo/ecoloop-logo.png"/>
+                </image>
+            </ImageView>
+
+            <VBox alignment="CENTER" spacing="2.0">
+                <Label text="Inscription Citoyenne" styleClass="page-title"/>
+                <Label text="Rejoignez ECOLOOP et gagnez des Eco Points en recyclant" styleClass="page-subtitle"/>
+            </VBox>
+
+            <GridPane hgap="14.0" vgap="10.0">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50.0"/>
+                    <ColumnConstraints percentWidth="50.0"/>
+                </columnConstraints>
+
+                <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                    <Label text="Prénom *" styleClass="field-label"/>
+                    <TextField fx:id="prenomField" promptText="Votre prénom" prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                    <Label text="Nom *" styleClass="field-label"/>
+                    <TextField fx:id="nomField" promptText="Votre nom" prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                    <Label text="Adresse email *" styleClass="field-label"/>
+                    <TextField fx:id="emailField" promptText="exemple@ecoloop.tn" prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <Label text="Téléphone *" styleClass="field-label"/>
+                    <TextField fx:id="telephoneField" promptText="Ex: 20123456" prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                    <Label text="Adresse *" styleClass="field-label"/>
+                    <TextField fx:id="adresseField" promptText="Rue, numéro..." prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                    <Label text="Quartier *" styleClass="field-label"/>
+                    <TextField fx:id="quartierField" promptText="Ex: Ariana Centre" prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                    <Label text="Mot de passe *" styleClass="field-label"/>
+                    <PasswordField fx:id="motDePasseField" promptText="Min. 6 caractères" prefHeight="38.0"/>
+                </VBox>
+
+                <VBox spacing="4.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                    <Label text="Confirmer le mot de passe *" styleClass="field-label"/>
+                    <PasswordField fx:id="confirmationField" promptText="Répétez le mot de passe" prefHeight="38.0"/>
+                </VBox>
+            </GridPane>
+
+            <Label fx:id="messageLabel" wrapText="true" managed="false" visible="false"
+                   style="-fx-padding: 8 12; -fx-background-radius: 8; -fx-font-size: 12px;"/>
+
+            <Button text="Créer mon compte citoyen" maxWidth="Infinity"
+                    onAction="#handleInscription" styleClass="btn-large"/>
+
+            <HBox alignment="CENTER" spacing="4.0">
+                <Label text="Vous avez déjà un compte ?" styleClass="page-subtitle"/>
+                <Hyperlink text="Retour à la connexion" onAction="#handleRetourConnexion"/>
+            </HBox>
+        </VBox>
+    </StackPane>
+</HBox>

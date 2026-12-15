@@ -85,7 +85,7 @@ public class InterventionController {
         if (u instanceof AgentMunicipal) {
             agent = (AgentMunicipal) u;
         } else {
-            afficherMessage("Connectez-vous en tant qu'agent municipal.", false);
+            afficherMessage("Connectez-vous en tant qu'agent municipal.", true);
         }
         actualiser();
     }
@@ -108,9 +108,9 @@ public class InterventionController {
         try {
             Signalement s = selection();
             service.prendreEnCharge(s, agent, lireDateHeure());
-            afficherMessage("Signalement n°" + s.getId() + " pris en charge.", true);
+            afficherMessage("Signalement n°" + s.getId() + " pris en charge.", false);
         } catch (IllegalArgumentException e) {
-            afficherMessage(e.getMessage(), false);
+            afficherMessage(e.getMessage(), true);
         }
         actualiser();
     }
@@ -120,9 +120,9 @@ public class InterventionController {
         try {
             Signalement s = selection();
             service.demarrer(s);
-            afficherMessage("Intervention démarrée pour le signalement n°" + s.getId() + ".", true);
+            afficherMessage("Intervention démarrée pour le signalement n°" + s.getId() + ".", false);
         } catch (IllegalArgumentException e) {
-            afficherMessage(e.getMessage(), false);
+            afficherMessage(e.getMessage(), true);
         }
         actualiser();
     }
@@ -133,9 +133,33 @@ public class InterventionController {
             Signalement s = selection();
             int ep = service.cloturer(s, tfCommentaire.getText());
             tfCommentaire.clear();
-            afficherMessage("Signalement n°" + s.getId() + " résolu : " + ep + " EP crédités au citoyen.", true);
+            afficherMessage("Signalement n°" + s.getId() + " résolu : " + ep + " EP crédités au citoyen.", false);
         } catch (IllegalArgumentException e) {
-            afficherMessage(e.getMessage(), false);
+            afficherMessage(e.getMessage(), true);
+        }
+        actualiser();
+    }
+
+    @FXML
+    private void onRejeter() {
+        try {
+            Signalement s = selection();
+            service.rejeter(s);
+            afficherMessage("Signalement n°" + s.getId() + " rejeté.", false);
+        } catch (IllegalArgumentException e) {
+            afficherMessage(e.getMessage(), true);
+        }
+        actualiser();
+    }
+
+    @FXML
+    private void onAnnulerIntervention() {
+        try {
+            Signalement s = selection();
+            service.annuler(s);
+            afficherMessage("Intervention annulée pour le signalement n°" + s.getId() + ".", false);
+        } catch (IllegalArgumentException e) {
+            afficherMessage(e.getMessage(), true);
         }
         actualiser();
     }
@@ -154,6 +178,9 @@ public class InterventionController {
         if (dpDate.getValue() == null) {
             throw new IllegalArgumentException("Choisissez une date de planification.");
         }
+        if (dpDate.getValue().isBefore(LocalDate.now())) {
+            throw new IllegalArgumentException("La date de planification ne peut pas être dans le passé.");
+        }
         try {
             return LocalDateTime.of(dpDate.getValue(), LocalTime.parse(tfHeure.getText().trim()));
         } catch (DateTimeParseException e) {
@@ -170,8 +197,9 @@ public class InterventionController {
         tvHistorique.setItems(FXCollections.observableArrayList(service.getHistorique(agent)));
     }
 
-    private void afficherMessage(String message, boolean succes) {
+    /** erreur = true : message rouge ; erreur = false : message vert. */
+    private void afficherMessage(String message, boolean erreur) {
         lblMessage.setText(message);
-        lblMessage.setStyle(succes ? "-fx-text-fill: #2E7D32;" : "-fx-text-fill: #C62828;");
+        lblMessage.setStyle(erreur ? "-fx-text-fill: #C62828;" : "-fx-text-fill: #2E7D32;");
     }
 }

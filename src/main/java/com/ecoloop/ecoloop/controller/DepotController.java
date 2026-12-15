@@ -20,9 +20,9 @@ import java.util.function.Function;
 
 /**
  * Contrôleur JavaFX : Espace Agent municipal — volet Dépôts.
- * Vue associée : /ecoloop/view/depot-view.fxml
+ * Vue associée : /com/ecoloop/ecoloop/view/depot-view.fxml
  *
- * IMPORTANT : après FXMLLoader.load(), appeler init(...) (voir LISEZMOI.txt).
+ * init(...) est appelé automatiquement par initialize().
  */
 public class DepotController {
 
@@ -117,7 +117,7 @@ public class DepotController {
      * À appeler juste après FXMLLoader.load().
      * @param service           le DepotService partagé de l'application
      * @param agent             l'agent municipal connecté
-     * @param rechercheCitoyen  fonction qui retrouve un citoyen à partir de son e-mail (AuthService de Fourat)
+     * @param rechercheCitoyen  fonction qui retrouve un citoyen à partir de son e-mail
      */
     public void init(DepotService service, AgentMunicipal agent, Function<String, Citoyen> rechercheCitoyen) {
         this.service = service;
